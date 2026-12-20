@@ -218,6 +218,12 @@ h1 span, .contact h2 span { color: var(--accent); margin-left: .024em; }
 .section-heading .icon { width: 1.1rem; height: 1.1rem; }
 .section-heading button:hover span, footer a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .projects-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3.3rem var(--gap); }
+@media screen and (45rem < width < 64rem) {
+  .projects:has(.toggle-work[aria-expanded="true"]) .projects-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media screen and (min-width: 64rem) {
+  .projects:has(.toggle-work[aria-expanded="true"]) .projects-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
 .project { position: relative; }
 .cover { overflow: hidden; border-radius: .82rem; background-color: var(--soft); }
 .cover img { width: 100%; object-fit: cover; aspect-ratio: 1.58; transition: transform .5s cubic-bezier(.2,.65,.4,1); }
@@ -252,6 +258,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .dialog-content { display: flex; flex-direction: column; max-height: 89vh; max-height: 89dvh; }
 .dialog-content > img { width: 100%; aspect-ratio: 2.74; max-height: 24vh; max-height: 24dvh; object-fit: cover; flex-shrink: 0; }
 .dialog-content > img[src*="signspeak"] { object-position: center 28%; }
+.dialog-content > img[src*="yellowred"] { object-position: center 72%; }
 .dialog-copy { padding: .35rem 2rem 2.1rem; overflow: auto; overscroll-behavior: contain; }
 .dialog-copy:focus-visible { outline-offset: -3px; }
 .dialog-copy h2 { font-size: 2.7rem; padding-top: .4rem; }

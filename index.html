@@ -18,8 +18,6 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Newsreader.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/DMSans.woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>
     try {
@@ -176,20 +174,38 @@
               <a class="button filled" href="https://doi.org/10.18130/225m-zs67" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-paper"></use></svg>Read my UVA thesis</a>
             </div>
           </article>
-          <article class="project" id="project-signspeak">
+          <article class="project" id="project-ixigo">
             <div class="cover">
-              <img src="assets/signspeak.webp" width="1050" height="700" loading="lazy" alt="">
+              <img src="assets/ixigo.webp" data-banner="assets/ixigo-detail.webp" width="1050" height="700" loading="lazy" alt="">
             </div>
             <div class="project-body">
-              <div class="project-meta"><span>Computer vision</span><span>2025</span></div>
-              <h3><a class="project-link" href="#signspeak"><span>SignSpeak</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
-              <p>Recognising American Sign Language hand gestures in real time and turning them into text.</p>
+              <div class="project-meta"><span>Test automation</span><span>2024</span></div>
+              <h3><a class="project-link" href="#ixigo"><span>ixigo</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
+              <p>A tool that turns screen recordings into mobile app tests, cutting manual testing time by 90%.</p>
             </div>
-            <div class="study" id="signspeak">
-              <p>I used MediaPipe and OpenCV to track hand landmarks in live video, then wrote geometric rules to recognise individual signs. The rules use the relative positions of the fingers and palm.</p>
-              <p>I tested these rules on one- and two-handed poses in different lighting conditions. The recogniser displays the corresponding text when it identifies a supported gesture.</p>
-              <ul class="tools" aria-label="Tools and methods"><li>MediaPipe</li><li>OpenCV</li></ul>
-              <a class="button filled" href="https://github.com/KrishMehta/SignSpeak" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"></use></svg>View on GitHub</a>
+            <div class="study" id="ixigo">
+              <p>During my internship at ixigo, I turned screen recordings into repeatable tests for Android and iOS.</p>
+              <p>I used OpenCV to track motion and pick out key frames. My FastAPI service passed them to ChatGPT and Gemini to generate test cases, which I ran with Appium and Selenium.</p>
+              <p>We cut manual testing time by 90% and increased test coverage by 50%.</p>
+              <ul class="tools" aria-label="Tools and methods"><li>OpenCV</li><li>FastAPI</li><li>ChatGPT</li><li>Gemini</li><li>Appium</li><li>Selenium</li></ul>
+              <a class="button filled" href="Krish-Mehta-CV.pdf" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-paper"></use></svg>View my CV</a>
+            </div>
+          </article>
+          <article class="project" id="project-yellowred">
+            <div class="cover">
+              <img src="assets/yellowred.webp" data-banner="assets/yellowred-detail.webp" width="1050" height="700" loading="lazy" alt="">
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>Campus safety</span><span>2023–24</span></div>
+              <h3><a class="project-link" href="#yellowred"><span>YellowRed</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
+              <p>I co-founded YellowRed so UVA students could send alerts and share their location in real time.</p>
+            </div>
+            <div class="study" id="yellowred">
+              <p>After the November 2022 shooting at UVA, my co-founders and I built YellowRed so students could send alerts and share their live location.</p>
+              <p>As CTO, I built the iOS app in SwiftUI and the backend in Node.js. I used Twilio for alerts and Firebase for sign-in and storage.</p>
+              <p>In 2024, we joined UVA’s i.Lab Incubator and received $15,000 in grant funding.</p>
+              <ul class="tools" aria-label="Tools and methods"><li>SwiftUI</li><li>Node.js</li><li>Twilio</li><li>Firebase</li><li>Firestore</li></ul>
+              <a class="button filled" href="https://www.darden.virginia.edu/batten-institute/entrepreneurship/ilab/profiles#:~:text=YellowRed" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-paper"></use></svg>View the 2024 i.Lab cohort</a>
             </div>
           </article>
           <article class="project" id="project-rocketbucks">
@@ -222,6 +238,22 @@
               <p>I added university account verification with Google sign-in, user profiles and private messaging. Students can control what others see and report problems within the app.</p>
               <ul class="tools" aria-label="Tools and methods"><li>Django</li><li>PostgreSQL</li><li>Google OAuth</li></ul>
               <a class="button filled" href="https://github.com/KrishMehta/ReHoos" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"></use></svg>View on GitHub</a>
+            </div>
+          </article>
+          <article class="project" id="project-signspeak">
+            <div class="cover">
+              <img src="assets/signspeak.webp" width="1050" height="700" loading="lazy" alt="">
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>Computer vision</span><span>2025</span></div>
+              <h3><a class="project-link" href="#signspeak"><span>SignSpeak</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
+              <p>Recognising American Sign Language hand gestures in real time and turning them into text.</p>
+            </div>
+            <div class="study" id="signspeak">
+              <p>I used MediaPipe and OpenCV to track hand landmarks in live video, then wrote geometric rules to recognise individual signs. The rules use the relative positions of the fingers and palm.</p>
+              <p>I tested these rules on one- and two-handed poses in different lighting conditions. The recogniser displays the corresponding text when it identifies a supported gesture.</p>
+              <ul class="tools" aria-label="Tools and methods"><li>MediaPipe</li><li>OpenCV</li></ul>
+              <a class="button filled" href="https://github.com/KrishMehta/SignSpeak" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"></use></svg>View on GitHub</a>
             </div>
           </article>
           <article class="project" id="project-ml4va">

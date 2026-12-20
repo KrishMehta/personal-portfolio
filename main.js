@@ -83,6 +83,7 @@
   function showProject(project) {
     if (project.hidden) setAllProjects(true);
     const image = one("img", project).cloneNode();
+    if (image.dataset.banner) image.src = image.dataset.banner;
     image.loading = "eager";
     const copy = document.createElement("div");
     copy.className = "dialog-copy";
