@@ -6,7 +6,7 @@
   <title>Krish Mehta | Computational Science &amp; Software Engineering</title>
   <meta name="description" content="Krish Mehta is a software engineer and computational science master’s student at the University of Zurich. Explore his forest modelling research at NASA Goddard and his software projects.">
   <meta name="author" content="Krish Mehta">
-  <meta name="theme-color" content="#fafaf6">
+  <meta name="theme-color" content="#fafbf8">
   <link rel="canonical" href="https://krishvmehta.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Krish Mehta">
@@ -55,6 +55,23 @@
     <symbol id="i-sun" viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>
     </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24">
+      <path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/>
+    </symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/>
+    </symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5M7.5 10.5h6"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke-width="3"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24">
+      <path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/>
+    </symbol>
+    <symbol id="i-contours" viewBox="0 0 24 24">
+      <path d="M3 8c4-1 6-6 11-6s5 4 7 8 2 8-1 10-5-2-10-1S1 20 2 14Q2 10 3 8ZM6 10c3-1 6-7 9-4s7 13 0 10-12 3-9-6ZM10 12c1-2 4-4 4 0Z" stroke-width="1.35"/>
+    </symbol>
     <symbol id="i-envelope" viewBox="0 0 24 24">
       <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 8 6.35q1 .8 2 0L21 6"/>
     </symbol>
@@ -93,9 +110,13 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="utilities">
-        <a class="icon-button" href="https://github.com/KrishMehta" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
-          <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-        </a>
+        <p class="location" title="Local time in Zürich, Switzerland">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon watch">
+            <circle cx="12" cy="12" r="9.7"/>
+            <path class="hours" d="M12 12V7.5"/><path class="minutes" d="M12 12V5.2"/>
+          </svg>
+          Zürich <time class="clock"></time>
+        </p>
         <button type="button" class="icon-button theme" hidden aria-label="Switch to dark theme">
           <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
@@ -108,52 +129,53 @@
   <main class="wrap" id="main">
     <section class="hero" aria-labelledby="intro">
       <div class="hello">
-        <p class="location">
-          <svg aria-hidden="true" class="icon"><use href="#i-pin"/></svg>
-          Zürich, Switzerland
-          <time class="clock"></time>
-        </p>
-        <h1 id="intro">Krish Mehta<span>.</span></h1>
-        <p class="intro">I’m a software engineer and MSc student in Computational Science at the <a href="#about">University of Zurich</a>. <span class="nasa">At <a href="#experience">NASA Goddard</a>,</span> I built tools to bring local soil and climate data into forest simulations.</p>
+        <h1 id="intro">Krish <span class="surname">Mehta<i>.</i></span></h1>
+        <p class="intro">I’m a software engineer and MSc student in Computational Science at the <a href="#about">University of Zurich</a>.</p>
         <div class="actions">
-          <a class="button filled" href="mailto:me@krishvmehta.com">
-            <svg class="icon" aria-hidden="true"><use href="#i-envelope"/></svg>
-            Get in touch
+          <a class="button filled" href="mailto:me@krishvmehta.com">Get in touch</a>
+          <a class="button plain" href="Krish-Mehta-CV.pdf" target="_blank" rel="noopener" aria-label="View CV (PDF, opens in a new tab)">
+            <svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>View CV
           </a>
-          <a class="button outline" href="Krish-Mehta-CV.pdf" target="_blank" rel="noopener" aria-label="View CV (PDF, opens in a new tab)">
-            <svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>
-            View CV
+          <a class="button plain" href="https://github.com/KrishMehta" target="_blank" rel="noopener noreferrer" title="GitHub profile">
+            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub
           </a>
         </div>
       </div>
-      <figure class="terrain" aria-label="Terrain model of the Matterhorn, 4,478 metres">
-        <div class="landscape">
-          <svg class="grid" aria-hidden="true" viewBox="0 0 715 468"><path d="M18.9,313.0L381.2,190.0M18.9,313.0L333.8,454.6M45.2,324.8L407.4,201.8M49.1,302.8L364.0,444.3M71.4,336.6L433.7,213.6M79.3,292.5L394.2,434.1M97.6,348.4L459.9,225.4M109.5,282.3L424.4,423.8M123.9,360.2L486.1,237.2M139.7,272.0L454.6,413.6M150.1,372.0L512.4,249.0M169.9,261.8L484.8,403.3M176.4,383.8L538.6,260.8M200.0,251.5L515.0,393.0M202.6,395.6L564.9,272.5M230.2,241.2L545.1,382.8M228.9,407.4L591.1,284.3M260.4,231.0L575.3,372.5M255.1,419.2L617.4,296.1M290.6,220.7L605.5,362.3M281.3,431.0L643.6,307.9M320.8,210.5L635.7,352.0M307.6,442.8L669.8,319.7M351.0,200.2L665.9,341.8M333.8,454.6L696.1,331.5M381.2,190.0L696.1,331.5" stroke-width=".66" opacity=".65"></path><path d="M18.9,313.0L18.9,263.6M381.2,190.0L381.2,158.3M696.1,331.5L696.1,184.4M333.8,454.6L333.8,392.6" stroke-width="1" stroke-dasharray="3 3"></path></svg>
-          <img class="fallback" src="assets/matterhorn.webp" height="936" width="1430" alt="A three-dimensional contour drawing of the Matterhorn and its ridges.">
-          <canvas width="1430" height="936" tabindex="0" role="slider" aria-label="Rotate the Matterhorn" aria-valuenow="0" aria-valuemin="0" aria-valuemax="359" aria-valuetext="0 degrees" aria-describedby="controls"></canvas>
-          <div class="peak" aria-hidden="true">
-            <span class="summit"></span>
-            <svg viewBox="0 0 90 33" preserveAspectRatio="none"><path d="M0 33 33 1H90"/></svg>
-            <div>Matterhorn <span>4,478 m</span></div>
+      <div class="terrain-home">
+        <figure class="terrain" aria-label="Terrain model of the Matterhorn, 4,478 metres">
+          <div class="landscape">
+            <svg class="grid" aria-hidden="true" viewBox="0 0 715 468"><path d="M18.9,313.0L381.2,190.0M18.9,313.0L333.8,454.6M45.2,324.8L407.4,201.8M49.1,302.8L364.0,444.3M71.4,336.6L433.7,213.6M79.3,292.5L394.2,434.1M97.6,348.4L459.9,225.4M109.5,282.3L424.4,423.8M123.9,360.2L486.1,237.2M139.7,272.0L454.6,413.6M150.1,372.0L512.4,249.0M169.9,261.8L484.8,403.3M176.4,383.8L538.6,260.8M200.0,251.5L515.0,393.0M202.6,395.6L564.9,272.5M230.2,241.2L545.1,382.8M228.9,407.4L591.1,284.3M260.4,231.0L575.3,372.5M255.1,419.2L617.4,296.1M290.6,220.7L605.5,362.3M281.3,431.0L643.6,307.9M320.8,210.5L635.7,352.0M307.6,442.8L669.8,319.7M351.0,200.2L665.9,341.8M333.8,454.6L696.1,331.5M381.2,190.0L696.1,331.5" stroke-width=".66" opacity=".65"></path><path d="M18.9,313.0L18.9,263.6M381.2,190.0L381.2,158.3M696.1,331.5L696.1,184.4M333.8,454.6L333.8,392.6" stroke-width="1" stroke-dasharray="3 3"></path></svg>
+            <img class="fallback" src="assets/matterhorn.webp" height="936" width="1430" alt="A three-dimensional contour drawing of the Matterhorn and its ridges.">
+            <canvas width="1430" height="936" tabindex="0" role="slider" aria-label="Rotate the Matterhorn" aria-valuenow="0" aria-valuemin="0" aria-valuemax="359" aria-valuetext="0 degrees" aria-describedby="controls"></canvas>
+            <div class="peak" aria-hidden="true">
+              <span class="summit"></span>
+              <svg viewBox="0 0 90 33" preserveAspectRatio="none"><path d="M0 33 33 1H90"/></svg>
+              <div>Matterhorn <span>4,478 m</span></div>
+            </div>
           </div>
-        </div>
-        <figcaption>
-          <span class="drag-hint">
-            <svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg>
-            <span class="pointer">Drag to rotate</span><span class="touch">Drag or tap to rotate</span>
-          </span>
-          <button class="reset" type="button" hidden>Reset view</button>
-          <span class="static-hint">25 m elevation contours</span>
-          <span id="controls" class="sr-only">Drag horizontally, tap either side or use the arrow keys to rotate. Press Home to reset the view.</span>
-        </figcaption>
-      </figure>
+          <figcaption>
+            <span class="drag-hint">
+              <svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg>
+              <span class="pointer">Drag to rotate</span><span class="touch">Drag or tap to rotate</span>
+            </span>
+            <button class="reset" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reset view
+            </button>
+            <button class="enlarge icon-button" type="button" aria-label="Expand Matterhorn" title="Expand Matterhorn" aria-haspopup="dialog" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+            </button>
+            <span class="static-hint">25 m elevation contours</span>
+            <span id="controls" class="sr-only">Drag horizontally, tap either side or use the arrow keys to rotate. Press Home to reset the view.</span>
+          </figcaption>
+        </figure>
+      </div>
     </section>
     <section id="work" class="section projects" aria-labelledby="projects-title">
       <div class="section-heading">
         <h2 id="projects-title">Selected work</h2>
         <button class="toggle-work" type="button" aria-expanded="false" aria-controls="projects" hidden>
+          <span>All projects</span>
           <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
-          <span>View all projects</span>
         </button>
       </div>
       <div class="projects-grid" id="projects">
@@ -164,7 +186,7 @@
             <div class="project-body">
               <div class="project-meta"><span>Forest modelling</span><span>2025–26</span></div>
               <h3><a class="project-link" href="#sibbork"><span>SIBBORK</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
-              <p>Bringing local terrain, soil and climate data into a forest simulation, one pixel at a time.</p>
+              <p>At NASA Goddard, I brought terrain, soil and climate data into forest simulations, pixel by pixel.</p>
             </div>
             <div class="study" id="sibbork">
               <p>A single point at the centre of a study site can’t capture the differences between a valley floor and a nearby ridge. At NASA Goddard, I changed how SIBBORK prepares its environmental inputs so each pixel in an elevation map can use the data for its location.</p>
@@ -294,7 +316,7 @@
       <div class="section-heading">
         <h2 id="experience-title">Experience</h2>
         <button class="toggle-roles" type="button" aria-controls="roles" hidden>
-          <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Expand all</span>
+          <span>Expand all</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
         </button>
       </div>
       <div id="roles">
@@ -414,8 +436,9 @@
       </div>
     </section>
     <section id="contact" class="section contact" aria-labelledby="contact-title">
-      <div>
-        <h2 id="contact-title">Get in touch<span>.</span></h2>
+      <div class="contact-map" aria-hidden="true"></div>
+      <div class="contact-copy">
+        <h2 id="contact-title">Get in <em>touch<span>.</span></em></h2>
         <div class="email-row">
           <a href="mailto:me@krishvmehta.com" class="email">me@krishvmehta.com</a>
           <button class="copy icon-button" type="button" aria-label="Copy email address" title="Copy email address" hidden>
@@ -423,10 +446,10 @@
           </button>
           <span role="status" class="copy-status"></span>
         </div>
-      </div>
-      <div class="actions">
-        <a class="button outline" href="https://github.com/KrishMehta" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"/></svg>GitHub</a>
-        <a href="Krish-Mehta-CV.pdf" class="button outline" download><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Download CV</a>
+        <div class="actions">
+          <a class="button plain" href="https://github.com/KrishMehta" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"/></svg>GitHub</a>
+          <a href="Krish-Mehta-CV.pdf" class="button plain" download><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Download CV</a>
+        </div>
       </div>
     </section>
   </main>
@@ -441,6 +464,47 @@
         <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
       <div class="dialog-content"></div>
+    </div>
+  </dialog>
+  <dialog class="atlas" id="atlas" aria-labelledby="atlas-title" aria-describedby="atlas-description">
+    <div class="atlas-top">
+      <div>
+        <h2 id="atlas-title">Matterhorn</h2>
+        <p id="atlas-description">4,478 m <span>Swiss Alps</span></p>
+      </div>
+      <div class="view-tools">
+        <button class="zoom-atlas icon-button" type="button" aria-label="Zoom in" title="Zoom in" aria-keyshortcuts="+ -">
+          <svg class="icon" aria-hidden="true"><use href="#i-zoom-in"/></svg>
+        </button>
+        <button class="exit-atlas icon-button" type="button" autofocus aria-label="Close mountain view" title="Close mountain view">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+    <span id="atlas-guide" class="sr-only">Drag horizontally, tap either side or use the arrow keys to rotate. Use plus or minus to zoom. Home resets the view. Escape closes it.</span>
+    <div class="atlas-stage"><div class="atlas-surface ready"></div></div>
+    <div class="atlas-bottom">
+      <div class="orientation" aria-hidden="true">
+        <svg class="compass" viewBox="-25 -25 50 50">
+          <circle r="22" fill="none" stroke="currentColor" stroke-width=".7" opacity=".35"/>
+          <path d="M-22 0h3m38 0h3M0 19v3" stroke="currentColor"/>
+          <path d="M0 -16 4 0H-4Z" fill="var(--accent)"/>
+          <path d="M0 16 4 0H-4Z" fill="currentColor"/>
+        </svg>
+        <div class="bearing">N</div>
+      </div>
+      <div class="atlas-tools" role="group" aria-label="Mountain controls">
+        <button class="spin" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Auto-rotate</span>
+        </button>
+        <button class="lines" type="button" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-contours"/></svg><span>Contours</span>
+        </button>
+        <button class="home-view" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span>Reset</span>
+        </button>
+      </div>
+      <a class="data-source text-link" href="credits.html" target="_blank" rel="noopener">Terrain data</a>
     </div>
   </dialog>
 </body>

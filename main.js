@@ -41,7 +41,7 @@
     setIcon(theme, dark ? "sun" : "moon");
     theme.setAttribute("aria-label", label);
     theme.title = label;
-    one('meta[name="theme-color"]').content = dark ? "#101c19" : "#fafaf6";
+    one('meta[name="theme-color"]').content = dark ? "#101c19" : "#fafbf8";
   }
   theme.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
@@ -53,13 +53,15 @@
 
   const clock = one(".clock");
   const localTime = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Zurich", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-    timeZoneName: "short"
+    timeZone: "Europe/Zurich", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
   });
   function tick() {
     const now = new Date();
     clock.dateTime = now.toISOString();
     clock.textContent = localTime.format(now);
+    const [hours, minutes] = clock.textContent.split(":").map(Number);
+    one(".watch .hours").setAttribute("transform", "rotate(" + (hours*30 + minutes*.5) + " 12 12)");
+    one(".watch .minutes").setAttribute("transform", "rotate(" + minutes*6 + " 12 12)");
     one(".year").textContent = now.getFullYear();
     setTimeout(tick, 60200 - (Date.now() % 60000));
   }
@@ -77,7 +79,7 @@
     extraProjects.forEach(project => { project.hidden = !showAll; });
     one("#projects-title").textContent = showAll ? "All projects" : "Selected work";
     toggleProjects.setAttribute("aria-expanded", String(showAll));
-    one("span", toggleProjects).textContent = showAll ? "Show selected" : "View all projects";
+    one("span", toggleProjects).textContent = showAll ? "Show selected" : "All projects";
     setIcon(toggleProjects, showAll ? "close" : "grid");
   }
   function showProject(project) {
