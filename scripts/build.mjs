@@ -29,7 +29,7 @@ for (const path of files) {
   if (!/\.(html|css)$/.test(path)) continue;
   const references = path.endsWith('.css')
     ? /url\(\s*['"]?([^'")\s]+)['"]?\s*\)/gi
-    : /\s(?:href|src|data-banner|property="og:image"\s+content)\s*=\s*["']([^"']+)["']/gi;
+    : /\s(?:href|src|data-banner|data-records|property="og:image"\s+content)\s*=\s*["']([^"']+)["']/gi;
   const base = new URL(path, 'https://krishvmehta.com/');
   for (const [, value] of readFileSync(path, 'utf8').matchAll(references)) {
     if (value.startsWith('#')) continue;

@@ -119,7 +119,7 @@ function createRelief(canvas, { size: n, spacing }, heights) {
     out vec4 pixel;
     uniform highp sampler2D field;
     uniform vec3 lowColour, midColour, highColour, ink, paper;
-    uniform float dpr, lines, value, elevation;
+    uniform float dpr, lines, elevation;
     uniform vec2 bounds;
 
     float lineAt(float z, float interval, float thickness) {
@@ -136,8 +136,8 @@ function createRelief(canvas, { size: n, spacing }, heights) {
     }
     void main() {
       vec2 uv = world.xy / ${n * spacing}. + .5;
-      float sampleValue = texture(field, uv).r;
-      float t = value >= 0. ? value : mix(sampleValue,
+      vec2 samplePair = texture(field, uv).rg;
+      float t = mix(samplePair.r,
         (world.z - bounds.x) / (bounds.y - bounds.x), elevation);
       vec3 colour = mix(mix(lowColour, midColour, clamp(2. * t, 0., 1.)),
                         highColour, clamp(2. * t - 1., 0., 1.));
@@ -152,6 +152,12 @@ function createRelief(canvas, { size: n, spacing }, heights) {
       float intensity = mix(shade * .68 + dust * .07, etched, lines);
       intensity *= mix(.64, 1., elevation);
       intensity = mix(intensity, .9, border * .85);
+      // Only the east and south edges of the current DEM pixel own a line.
+      vec2 cell = uv * ${n}.;
+      vec2 gap = (1. - fract(cell)) / max(fwidth(cell), vec2(.001));
+      vec2 edges = vec2(mod(samplePair.g, 2.), floor(samplePair.g / 2.));
+      vec2 stroke = edges * (1. - smoothstep(.0, 1.3 * dpr, gap));
+      intensity = mix(intensity, .98, max(stroke.x, stroke.y));
       if (t < 0.) {
         // The source contains genuine gaps. Preserve them on the map.
         float hatch = step(.72, fract((gl_FragCoord.x + gl_FragCoord.y) / (6. * dpr)));
@@ -195,9 +201,9 @@ function createRelief(canvas, { size: n, spacing }, heights) {
     let lastField;
     return (view, style, ratio) => {
       const { width, height, x, y, scale, c, s } = view;
-      const { field, palette, bounds, elevation, lines, value, ink, paper } = style;
+      const { field, palette, bounds, elevation, lines, ink, paper } = style;
       if (lastField !== field) {
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, n, n, 0, gl.RED, gl.FLOAT, field);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG32F, n, n, 0, gl.RG, gl.FLOAT, field);
         lastField = field;
       }
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -206,7 +212,6 @@ function createRelief(canvas, { size: n, spacing }, heights) {
       gl.uniform2f(uniform.scale, scale * 2 / width, -scale * 2 / height);
       gl.uniform1f(uniform.dpr, ratio);
       gl.uniform1f(uniform.lines, lines ? 1 : 0);
-      gl.uniform1f(uniform.value, value);
       gl.uniform1f(uniform.elevation, elevation ? 1 : 0);
       gl.uniform2fv(uniform.bounds, bounds);
       gl.uniform3fv(uniform.ink, ink);
@@ -232,7 +237,7 @@ function createRelief(canvas, { size: n, spacing }, heights) {
         depth = new Float32Array(width * height);
       }
       const { data } = buffer;
-      const { field, value, palette, ink, paper, lines, elevation } = style;
+      const { field, palette, ink, paper, lines, elevation } = style;
       depth.fill(0);
       data.fill(0);
       projectMesh(view, ratio);
@@ -265,13 +270,21 @@ function createRelief(canvas, { size: n, spacing }, heights) {
             if (z < depth[id]) continue;
             depth[id] = z;
             const nearest = cell(k, u, v);
-            const t = value >= 0 ? value : field[nearest];
+            const t = field[2*nearest];
             const start = t < .5 ? 0 : 1;
             const f = t*2 - start;
             const shade = light[a]*w + light[b]*u + light[d]*v;
             const dist = Math.abs(z - Math.round(z/25)*25);
             const line = lines && slope < 30 ? Math.max(0, Math.min(1, .47 + .35*ratio - dist / (slope + .01))) : 0;
             let amount = Math.min(1, (shade*(lines ? .52 : .68) + line*.7) * (elevation ? 1 : .64));
+            const edges = field[2*nearest+1];
+            if (edges) {
+              const east = (a%n)*w + (b%n)*u + (d%n)*v;
+              const south = (Math.floor(a/n)*w + Math.floor(b/n)*u + Math.floor(d/n)*v);
+              const width = .92 / (view.scale * spacing);
+              if (((edges & 1) && nearest%n + .5 - east < width) ||
+                  ((edges & 2) && Math.floor(nearest/n) + .5 - south < width / rise)) amount = .9;
+            }
             if (t < 0) amount = (px + py) % (6*ratio) < ratio ? .44 : 0;
             for (let j = 0; j < 3; j++) {
               const colour = t < 0 ? paper[j] : palette[start][j]*(1-f) + palette[start+1][j]*f;
