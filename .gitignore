@@ -1,0 +1,19 @@
+# Local files
+.DS_Store
+._*
+__pycache__/
+node_modules/
+
+# Private configuration and hosting metadata
+.env
+.env.*
+!.env.example
+.openai/
+*.pem
+*.key
+
+# Original CV and local launch materials
+KrishMehta_CV*.pdf
+Launch.md
+*.zip
+*.tar.gz
