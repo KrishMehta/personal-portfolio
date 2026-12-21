@@ -289,6 +289,16 @@ h1 {
   background: var(--tone); opacity: .56; transition: opacity .55s;
 }
 .cover img { width: 100%; object-fit: cover; aspect-ratio: 1.58; transition: transform .65s cubic-bezier(.2,.65,.4,1); }
+.demo-link {
+  display: inline-flex; gap: .44rem; align-items: center; font-weight: 530; font-size: .88rem;
+  color: #fff; background: rgba(12,36,29,.8); backdrop-filter: blur(6px);
+  position: absolute; left: .9rem; top: .9rem; z-index: 1; padding: .4rem .9rem;
+  min-height: 2.55rem; border: 1px solid #fff4; border-radius: 3rem;
+}
+.demo-link .icon { width: 1.25rem; height: 1.25rem; stroke-width: 1.5; }
+.demo-link:hover, .demo-link:focus-visible { color: #122e26; background: #fafbf8; }
+.demo-link:focus-visible { outline-color: #fff; outline-offset: 3px; }
+.demo-button { margin-block: .28rem .5rem; }
 #project-signspeak .cover img { object-position: 50% 0; }
 .project-meta {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.35rem 0 .5rem;
@@ -412,6 +422,7 @@ footer a { min-height: 2.75rem; display: flex; align-items: center; }
 .credits-page main { padding-block: clamp(3.8rem,8vw,6rem); }
 .credits-page h1 { font-size: clamp(3.1rem,6vw,5rem); line-height: 1; }
 .credits-page h2 { font-size: 2.1rem; margin-top: 2.4rem; }
+.credits-page h3 { font-size: 1.25rem; margin-top: 1.85rem; font-weight: 540; }
 .credits-page p { margin-top: .9rem; }
 .credits-page .note { font-size: .9rem; line-height: 1.6; color: var(--mute); }
 

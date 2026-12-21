@@ -1,6 +1,7 @@
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Script } from 'node:vm';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 
@@ -22,14 +23,19 @@ if (!files.has('index.html')) throw new Error('Missing index.html');
 
 // Reject a broken page before it can replace the working deployment.
 for (const path of files) {
+  // All scripts here are classic browser scripts. Parse them without running
+  // DOM code or instantiating WebGL on the build server.
+  if (path.endsWith('.js')) new Script(readFileSync(path, 'utf8'), { filename: path });
   if (!/\.(html|css)$/.test(path)) continue;
   const references = path.endsWith('.css')
     ? /url\(\s*['"]?([^'")\s]+)['"]?\s*\)/gi
-    : /\s(?:href|src|data-banner)\s*=\s*["']([^"']+)["']/gi;
+    : /\s(?:href|src|data-banner|property="og:image"\s+content)\s*=\s*["']([^"']+)["']/gi;
   const base = new URL(path, 'https://krishvmehta.com/');
   for (const [, value] of readFileSync(path, 'utf8').matchAll(references)) {
-    if (/^(?:#|\/\/|[a-z]+:)/i.test(value)) continue;
-    const target = decodeURIComponent(new URL(value, base).pathname.slice(1)) || 'index.html';
+    if (value.startsWith('#')) continue;
+    const resolved = new URL(value, base);
+    if (resolved.origin !== base.origin) continue;
+    const target = decodeURIComponent(resolved.pathname.slice(1)) || 'index.html';
     if (!files.has(target) && !files.has(target + '.html')) {
       throw new Error(path + ' links to a missing file: ' + value);
     }

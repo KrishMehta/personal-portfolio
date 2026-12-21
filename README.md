@@ -17,8 +17,19 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 - `style.css` defines the responsive layout and both colour themes.
 - `main.js` handles navigation, project dialogs, theme switching and the Zürich clock.
 - `terrain.js` draws the interactive Matterhorn using `assets/elevation.js`. The static version is in `assets/contours.svg`.
+- `sibbork.html`, `sibbork.css` and `sibbork.js` define the [Mount Healy demo](https://krishvmehta.com/sibbork). Its 3D renderer and point selection live in `relief.js`. The demo loads independently of the homepage.
 - `credits.html` lists the sources and licences for the terrain, artwork and fonts.
 - `Krish-Mehta-CV.pdf` is the public CV. Keep private contact details out of any replacement.
+
+## SIBBORK
+
+Open the demo from the project cover or the SIBBORK description. Drag to rotate, pick a location, then switch between **Site centre** and **Per pixel**. Arrow keys rotate the map, Shift and the arrow keys move the sample, and Home resets the view. The URL tracks the layer, sample and climate choices. For example, [compare end-of-century temperatures in the valley](https://krishvmehta.com/sibbork?layer=temperature&point=valley&end=2100&scenario=ssp585).
+
+The public example illustrates environmental inputs. It does not run the forest model. The map uses WebGL 2 when available and a software renderer otherwise. Both read the same local grid in `assets/healy.js`. See [data and methods](https://krishvmehta.com/credits#sibbork) for resolutions, aggregation, missing values and licences.
+
+Run `node --test scripts/healy.test.mjs` to check the reference readings, climate periods and picking on the 3D surface. After visual changes, check the page at laptop and phone sizes, including dark mode.
+
+To refresh the grid from public sources, run `python3 scripts/prepare_healy.py /path/to/external-cache` with NumPy, rasterio, pyproj and curl installed. The script reuses downloads in the supplied directory. Choose an empty directory outside the checkout for fresh downloads. Review changes to the site, source notes and reference readings before committing updated samples. Routine website builds use the checked-in grid and need no downloads or Python packages.
 
 ## Publishing
 
