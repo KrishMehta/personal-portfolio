@@ -1,0 +1,5 @@
+# Keep the static files consistent across platforms.
+* text=auto eol=lf
+
+# Preserve the line endings of the supplied DM Sans licence on checkout.
+assets/fonts/DM-Sans-OFL.txt text eol=crlf
