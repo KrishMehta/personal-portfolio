@@ -1,243 +1,334 @@
 <!doctype html>
 <html lang="en-GB">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SIBBORK | Mount Healy in 3D | Krish Mehta</title>
-  <meta name="description" content="Explore Mount Healy, Alaska. Compare soil and monthly climate inputs, then follow a hectare of forest simulated with SIBBORK through 2100.">
-  <meta name="author" content="Krish Mehta">
-  <meta name="theme-color" content="#fafbf8">
-  <link rel="canonical" href="https://krishvmehta.com/sibbork">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="SIBBORK | Mount Healy in 3D">
-  <meta property="og:description" content="Explore terrain, climate, soil and vegetation in Alaska, pixel by pixel. A forest modelling demonstration by Krish Mehta.">
-  <meta property="og:url" content="https://krishvmehta.com/sibbork">
-  <meta property="og:image" content="https://krishvmehta.com/assets/healy-preview.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="An interactive contour map of Mount Healy in Alaska.">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="sibbork.css">
-  <script>
-    try {
-      if (localStorage.getItem('km-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    } catch {}
-  </script>
-  <script src="assets/healy.js" defer></script>
-  <script src="assets/healy-soil.js" defer></script>
-  <script src="assets/healy-climate.js" defer></script>
-  <script src="healy-inputs.js" defer></script>
-  <script src="relief.js" defer></script>
-  <script src="forest.js" defer></script>
-  <script src="sibbork.js" defer></script>
-</head>
-<body>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-moon" viewBox="0 0 24 24">
-      <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
-    </symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>
-    </symbol>
-    <symbol id="i-zoom-in" viewBox="0 0 24 24">
-      <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/>
-    </symbol>
-    <symbol id="i-zoom-out" viewBox="0 0 24 24">
-      <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5M7.5 10.5h6"/>
-    </symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke-width="3"/></symbol>
-    <symbol id="i-reset" viewBox="0 0 24 24">
-      <path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/>
-    </symbol>
-    <symbol id="i-contours" viewBox="0 0 24 24">
-      <path d="M3 8c4-1 6-6 11-6s5 4 7 8 2 8-1 10-5-2-10-1S1 20 2 14Q2 10 3 8ZM6 10c3-1 6-7 9-4s7 13 0 10-12 3-9-6ZM10 12c1-2 4-4 4 0Z" stroke-width="1.35"/>
-    </symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-    <symbol id="i-rotate" viewBox="0 0 24 24">
-      <path d="M9 12a5.5 5.5 0 1 0 5.5-5.5A5.5 5.5 0 0 0 9 12Z" transform="translate(-2.5 0)"/>
-      <path d="M7.5 8.8C4 9.5 1.5 10.7 1.5 12c0 2.2 4.7 4 10.5 4s10.5-1.8 10.5-4c0-1.35-2.5-2.55-6-3.2M7.5 15.6l-2.3-3M7.5 15.6l-3.3 1.6"/>
-    </symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24">
-      <path d="M20 10c0 5.4-8 12-8 12s-8-6.6-8-12a8 8 0 1 1 16 0Z"/>
-      <circle cx="12" cy="10" r="2.8"/>
-    </symbol>
-    <symbol id="i-elevation" viewBox="0 0 24 24"><path d="M1 19 9 5l8 14H1Zm12-7 3-5 7 12h-6M6 10.25l3 2 3-2"/></symbol>
-    <symbol id="i-temperature" viewBox="0 0 24 24"><path d="M14 13V5a3 3 0 0 0-6 0v8a5 5 0 1 0 6 0Zm-3-5v8m6-11h3m-3 4h2"/><circle cx="11" cy="17" r="1.5" fill="currentColor"/></symbol>
-    <symbol id="i-soil" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 4 10 5 10-5M2 16l10 5 10-5"/></symbol>
-    <symbol id="i-vegetation" viewBox="0 0 24 24"><path d="M12 2 6 10h3l-5 7h16l-5-7h3l-6-8Zm0 15v5"/></symbol>
-    <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
-  </svg>
-  <main class="explorer">
-    <div class="site-title">
-      <h1>SIBBORK<span>.</span></h1>
-      <p>Mount Healy, Alaska <span>8 × 8 km</span></p>
-    </div>
-    <div class="view-tools">
-      <button class="theme icon-button" type="button" hidden aria-label="Switch to dark theme">
-        <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
-      </button>
-      <button class="zoom-atlas icon-button" type="button" aria-label="Zoom in" aria-keyshortcuts="+ -" title="Zoom in" hidden>
-        <svg class="icon" aria-hidden="true"><use href="#i-zoom-in"/></svg>
-      </button>
-      <a class="exit-atlas icon-button" href="index.html#sibbork" aria-label="Return to SIBBORK project" title="Return to project">
-        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
-      </a>
-    </div>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SIBBORK | Mount Healy in 3D | Krish Mehta</title>
+    <meta
+      name="description"
+      content="Explore Mount Healy, Alaska. Compare soil and monthly climate inputs, then follow a hectare of forest simulated with SIBBORK through 2100."
+    >
+    <meta name="author" content="Krish Mehta">
+    <meta name="theme-color" content="#fafbf8">
+    <link rel="canonical" href="https://krishvmehta.com/sibbork">
 
-    <div class="layers" role="group" aria-label="Environmental layer" hidden>
-      <button type="button" data-layer="elevation" aria-pressed="true">
-        <svg class="icon" aria-hidden="true"><use href="#i-elevation"/></svg>Elevation
-      </button>
-      <button type="button" data-layer="climate" aria-pressed="false">
-        <svg class="icon" aria-hidden="true"><use href="#i-temperature"/></svg>Climate
-      </button>
-      <button type="button" data-layer="soil" aria-pressed="false">
-        <svg class="icon" aria-hidden="true"><use href="#i-soil"/></svg>Soil
-      </button>
-      <button type="button" data-layer="forest" aria-pressed="false">
-        <svg class="icon" aria-hidden="true"><use href="#i-vegetation"/></svg>Forest
-      </button>
-    </div>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SIBBORK | Mount Healy in 3D">
+    <meta
+      property="og:description"
+      content="Explore terrain, climate, soil and vegetation in Alaska, pixel by pixel. A forest modelling demonstration by Krish Mehta."
+    >
+    <meta property="og:url" content="https://krishvmehta.com/sibbork">
+    <meta property="og:image" content="https://krishvmehta.com/assets/healy-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="An interactive contour map of Mount Healy in Alaska.">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <figure class="land" aria-label="Mount Healy terrain" hidden>
-      <div class="map">
-        <svg class="grid" aria-hidden="true"><path stroke-width=".7" opacity=".66"/><path stroke-width="1" stroke-dasharray="3 3"/></svg>
-        <canvas class="stand" data-records="assets/healy-forest.js" aria-hidden="true" hidden></canvas>
-        <canvas class="mountain" tabindex="0" role="slider" aria-label="Rotate Mount Healy" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-describedby="guide"></canvas>
-        <div class="sample" aria-hidden="true">
-          <span class="summit"></span>
-          <svg viewBox="0 0 90 33" preserveAspectRatio="none"><path d="M0 33 33 1H90"/></svg>
-          <div><b>Ridge</b><span>1,701 m</span></div>
-        </div>
-      </div>
-      <figcaption>
-        <span class="drag-hint"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg>Drag to rotate</span>
-        <span class="sample-hint">Select a point to inspect</span>
-        <span class="sr-only" id="guide">Use the arrow keys to rotate, or hold Shift and use the arrows to move the sample one pixel. Plus and minus zoom. Home resets the view. Escape returns to the project.</span>
-      </figcaption>
-    </figure>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sibbork.css">
 
-    <section class="readings" aria-labelledby="measure" hidden>
-      <h2 id="measure">Elevation</h2>
-      <div class="metric" hidden>
-        <select id="climate-field" aria-label="Climate variable">
-          <option value="tas">Temperature</option>
-          <option value="pr">Precipitation</option>
-        </select>
-        <select id="soil-field" aria-label="Soil property">
-          <option value="clay">Topsoil clay</option>
-          <option value="sand">Topsoil sand</option>
-          <option value="fc">Field capacity</option>
-          <option value="wp">Wilting point</option>
-          <option value="bedrock">Bedrock depth</option>
-        </select>
+    <script>
+      try {
+        if (localStorage.getItem('km-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <script src="assets/healy.js" defer></script>
+    <script src="assets/healy-soil.js" defer></script>
+    <script src="assets/healy-climate.js" defer></script>
+    <script src="healy-inputs.js" defer></script>
+    <script src="relief.js" defer></script>
+    <script src="forest.js" defer></script>
+    <script src="sibbork.js" defer></script>
+  </head>
+
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19" />
+      </symbol>
+      <symbol id="i-zoom-in" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.25" />
+        <path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6" />
+      </symbol>
+      <symbol id="i-zoom-out" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.25" />
+        <path d="m16 16 5 5M7.5 10.5h6" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M6 4v16l13-8Z" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M8 4v16M16 4v16" stroke-width="3" />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M4 11a8 8 0 1 1 2 6M4 5v6h6" />
+      </symbol>
+      <symbol id="i-contours" viewBox="0 0 24 24">
+        <path d="M3 8c4-1 6-6 11-6s5 4 7 8 2 8-1 10-5-2-10-1S1 20 2 14Q2 10 3 8ZM6 10c3-1 6-7 9-4s7 13 0 10-12 3-9-6ZM10 12c1-2 4-4 4 0Z" stroke-width="1.35" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M5 19 19 5" />
+      </symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24">
+        <path d="M9 12a5.5 5.5 0 1 0 5.5-5.5A5.5 5.5 0 0 0 9 12Z" transform="translate(-2.5 0)" />
+        <path d="M7.5 8.8C4 9.5 1.5 10.7 1.5 12c0 2.2 4.7 4 10.5 4s10.5-1.8 10.5-4c0-1.35-2.5-2.55-6-3.2M7.5 15.6l-2.3-3M7.5 15.6l-3.3 1.6" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5.4-8 12-8 12s-8-6.6-8-12a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+      <symbol id="i-elevation" viewBox="0 0 24 24">
+        <path d="M1 19 9 5l8 14H1Zm12-7 3-5 7 12h-6M6 10.25l3 2 3-2" />
+      </symbol>
+      <symbol id="i-temperature" viewBox="0 0 24 24">
+        <path d="M14 13V5a3 3 0 0 0-6 0v8a5 5 0 1 0 6 0Zm-3-5v8m6-11h3m-3 4h2" />
+        <circle cx="11" cy="17" r="1.5" fill="currentColor" />
+      </symbol>
+      <symbol id="i-soil" viewBox="0 0 24 24">
+        <path d="m2 8 10-5 10 5-10 5L2 8Zm0 4 10 5 10-5M2 16l10 5 10-5" />
+      </symbol>
+      <symbol id="i-vegetation" viewBox="0 0 24 24">
+        <path d="M12 2 6 10h3l-5 7h16l-5-7h3l-6-8Zm0 15v5" />
+      </symbol>
+      <symbol id="i-out" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M6 6h12v12" />
+      </symbol>
+    </svg>
+
+    <main class="explorer">
+      <div class="site-title">
+        <h1>SIBBORK<span>.</span></h1>
+        <p>Mount Healy, Alaska <span>8 × 8 km</span></p>
       </div>
-      <p class="explanation"></p>
-      <div class="facts comparison">
-        <div><span></span><strong></strong></div>
-        <div><span></span><strong></strong></div>
+
+      <div class="view-tools">
+        <button class="theme icon-button" type="button" hidden aria-label="Switch to dark theme">
+          <svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>
+        </button>
+        <button
+          class="zoom-atlas icon-button"
+          type="button"
+          aria-label="Zoom in"
+          aria-keyshortcuts="+ -"
+          title="Zoom in"
+          hidden
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-zoom-in" /></svg>
+        </button>
+        <a
+          class="exit-atlas icon-button"
+          href="index.html#sibbork"
+          aria-label="Return to SIBBORK project"
+          title="Return to project"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </a>
       </div>
-      <div class="comparison sampling" role="group" aria-label="Choose how to sample the site">
-        <button type="button" data-mode="site" aria-pressed="false"><span>Site centre</span><strong></strong></button>
-        <button type="button" data-mode="pixel" aria-pressed="true"><span>Per pixel</span><strong></strong></button>
+
+      <div class="layers" role="group" aria-label="Environmental layer" hidden>
+        <button type="button" data-layer="elevation" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-elevation" /></svg>Elevation
+        </button>
+        <button type="button" data-layer="climate" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-temperature" /></svg>Climate
+        </button>
+        <button type="button" data-layer="soil" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-soil" /></svg>Soil
+        </button>
+        <button type="button" data-layer="forest" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-vegetation" /></svg>Forest
+        </button>
       </div>
-      <p class="cell-info" title="Coordinates of the source cell centre"></p>
-      <div class="key">
-        <div class="scale"><span></span></div>
-        <div class="range"><span></span><span></span></div>
-      </div>
-      <div class="year-controls" hidden>
-        <div class="period">
-          <button type="button" class="play-years" aria-label="Play simulation" hidden>
-            <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Play</span>
-          </button>
-          <label for="years">Projection</label>
-          <output for="years">2050</output>
-        </div>
-        <div class="growth" hidden>
-          <svg viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true">
-            <path class="area"/>
-            <path class="history-line" d="M111.43 0V56"/>
-            <path class="curve"/>
-            <path class="cursor"/>
-            <circle r="3.5"/>
+
+      <figure class="land" aria-label="Mount Healy terrain" hidden>
+        <div class="map">
+          <svg class="grid" aria-hidden="true">
+            <path stroke-width=".7" opacity=".66" />
+            <path stroke-width="1" stroke-dasharray="3 3" />
           </svg>
+          <canvas class="stand" data-records="assets/healy-forest.js" aria-hidden="true" hidden></canvas>
+          <canvas
+            class="mountain"
+            tabindex="0"
+            role="slider"
+            aria-label="Rotate Mount Healy"
+            aria-valuemin="0"
+            aria-valuemax="359"
+            aria-valuenow="0"
+            aria-describedby="guide"
+          ></canvas>
+          <div class="sample" aria-hidden="true">
+            <span class="summit"></span>
+            <svg viewBox="0 0 90 33" preserveAspectRatio="none"><path d="M0 33 33 1H90" /></svg>
+            <div><b>Ridge</b><span>1,701 m</span></div>
+          </div>
         </div>
-        <input id="years" type="range" min="1981" max="2100" step="1" value="2050" aria-label="Year">
-        <div class="ticks" aria-hidden="true"><span>1981</span><span>2020</span><span>2060</span><span>2100</span></div>
-        <div class="choices">
-          <select id="month" aria-label="Month">
-            <option value="1">January</option>
-            <option value="2">February</option>
-            <option value="3">March</option>
-            <option value="4">April</option>
-            <option value="5">May</option>
-            <option value="6">June</option>
-            <option value="7">July</option>
-            <option value="8">August</option>
-            <option value="9">September</option>
-            <option value="10">October</option>
-            <option value="11">November</option>
-            <option value="12">December</option>
-          </select>
-          <select id="scenario" aria-label="Emissions pathway from 2021">
-            <option value="historical" disabled>Historical</option>
-            <option value="ssp126">SSP1-2.6</option>
-            <option value="ssp245">SSP2-4.5</option>
-            <option value="ssp370">SSP3-7.0</option>
-            <option value="ssp585">SSP5-8.5</option>
-          </select>
-        </div>
-        <label class="adjust" title="Apply −9.8 °C per kilometre relative to the mean height of this map"><input type="checkbox" id="lapse">Adjust for elevation <span></span></label>
-      </div>
-      <div class="stand-details" hidden>
-        <p class="composition"></p>
-        <p class="tree-info"></p>
-        <button class="locate text-link" type="button"><svg aria-hidden="true" class="icon"><use href="#i-pin"/></svg>Locate the plot on Mount Healy</button>
-      </div>
-      <div class="points" role="group" aria-label="Sample a location">
-        <span>Jump to</span>
-        <button type="button" data-point="ridge" aria-pressed="true">Ridge</button>
-        <button type="button" data-point="valley" aria-pressed="false">Valley</button>
-      </div>
-      <p role="status" class="sr-only" id="selection"></p>
-    </section>
+        <figcaption>
+          <span class="drag-hint">
+            <svg class="icon" aria-hidden="true"><use href="#i-rotate" /></svg>Drag to rotate
+          </span>
+          <span class="sample-hint">Select a point to inspect</span>
+          <span class="sr-only" id="guide">
+            Use the arrow keys to rotate, or hold Shift and use the arrows to move the sample one pixel. Plus and minus
+            zoom. Home resets the view. Escape returns to the project.
+          </span>
+        </figcaption>
+      </figure>
 
-    <div class="map-controls" hidden>
-      <div class="orientation" aria-hidden="true">
-        <svg class="compass" viewBox="-25 -25 50 50">
-          <circle r="22" fill="none" stroke="currentColor" stroke-width=".7" opacity=".35"/>
-          <path d="M-22 0h3m38 0h3M0 19v3" stroke="currentColor"/>
-          <path d="M0 -16 4 0H-4Z" fill="var(--accent)"/>
-          <path d="M0 16 4 0H-4Z" fill="currentColor"/>
-        </svg>
-        <div class="bearing">N</div>
+      <section class="readings" aria-labelledby="measure" hidden>
+        <h2 id="measure">Elevation</h2>
+        <div class="metric" hidden>
+          <select id="climate-field" aria-label="Climate variable">
+            <option value="tas">Temperature</option>
+            <option value="pr">Precipitation</option>
+          </select>
+          <select id="soil-field" aria-label="Soil property">
+            <option value="clay">Topsoil clay</option>
+            <option value="sand">Topsoil sand</option>
+            <option value="fc">Field capacity</option>
+            <option value="wp">Wilting point</option>
+            <option value="bedrock">Bedrock depth</option>
+          </select>
+        </div>
+        <p class="explanation"></p>
+        <div class="facts comparison">
+          <div><span></span><strong></strong></div>
+          <div><span></span><strong></strong></div>
+        </div>
+        <div class="comparison sampling" role="group" aria-label="Choose how to sample the site">
+          <button type="button" data-mode="site" aria-pressed="false"><span>Site centre</span><strong></strong></button>
+          <button type="button" data-mode="pixel" aria-pressed="true"><span>Per pixel</span><strong></strong></button>
+        </div>
+        <p class="cell-info" title="Coordinates of the source cell centre"></p>
+
+        <div class="key">
+          <div class="scale"><span></span></div>
+          <div class="range"><span></span><span></span></div>
+        </div>
+
+        <div class="year-controls" hidden>
+          <div class="period">
+            <button type="button" class="play-years" aria-label="Play simulation" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg><span>Play</span>
+            </button>
+            <label for="years">Projection</label>
+            <output for="years">2050</output>
+          </div>
+          <div class="growth" hidden>
+            <svg viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true">
+              <path class="area" />
+              <path class="history-line" d="M111.43 0V56" />
+              <path class="curve" />
+              <path class="cursor" />
+              <circle r="3.5" />
+            </svg>
+          </div>
+          <input id="years" type="range" min="1981" max="2100" step="1" value="2050" aria-label="Year">
+          <div class="ticks" aria-hidden="true">
+            <span>1981</span>
+            <span>2020</span>
+            <span>2060</span>
+            <span>2100</span>
+          </div>
+          <div class="choices">
+            <select id="month" aria-label="Month">
+              <option value="1">January</option>
+              <option value="2">February</option>
+              <option value="3">March</option>
+              <option value="4">April</option>
+              <option value="5">May</option>
+              <option value="6">June</option>
+              <option value="7">July</option>
+              <option value="8">August</option>
+              <option value="9">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select>
+            <select id="scenario" aria-label="Emissions pathway from 2021">
+              <option value="historical" disabled>Historical</option>
+              <option value="ssp126">SSP1-2.6</option>
+              <option value="ssp245">SSP2-4.5</option>
+              <option value="ssp370">SSP3-7.0</option>
+              <option value="ssp585">SSP5-8.5</option>
+            </select>
+          </div>
+          <label class="adjust" title="Apply −9.8 °C per kilometre relative to the mean height of this map">
+            <input type="checkbox" id="lapse">Adjust for elevation <span></span>
+          </label>
+        </div>
+
+        <div class="stand-details" hidden>
+          <p class="composition"></p>
+          <p class="tree-info"></p>
+          <button class="locate text-link" type="button">
+            <svg aria-hidden="true" class="icon"><use href="#i-pin" /></svg>Locate the plot on Mount Healy
+          </button>
+        </div>
+
+        <div class="points" role="group" aria-label="Sample a location">
+          <span>Jump to</span>
+          <button type="button" data-point="ridge" aria-pressed="true">Ridge</button>
+          <button type="button" data-point="valley" aria-pressed="false">Valley</button>
+        </div>
+        <p role="status" class="sr-only" id="selection"></p>
+      </section>
+
+      <div class="map-controls" hidden>
+        <div class="orientation" aria-hidden="true">
+          <svg class="compass" viewBox="-25 -25 50 50">
+            <circle r="22" fill="none" stroke="currentColor" stroke-width=".7" opacity=".35" />
+            <path d="M-22 0h3m38 0h3M0 19v3" stroke="currentColor" />
+            <path d="M0 -16 4 0H-4Z" fill="var(--accent)" />
+            <path d="M0 16 4 0H-4Z" fill="currentColor" />
+          </svg>
+          <div class="bearing">N</div>
+        </div>
+        <div class="atlas-tools" role="group" aria-label="Terrain controls">
+          <button class="spin" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg><span>Auto-rotate</span>
+          </button>
+          <button class="lines" type="button" aria-pressed="true">
+            <svg class="icon" aria-hidden="true"><use href="#i-contours" /></svg><span>Contours</span>
+          </button>
+          <button class="home-view" type="button" title="Reset the view and sample">
+            <svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg><span>Reset</span>
+          </button>
+        </div>
       </div>
-      <div class="atlas-tools" role="group" aria-label="Terrain controls">
-        <button class="spin" type="button">
-          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Auto-rotate</span>
-        </button>
-        <button class="lines" type="button" aria-pressed="true">
-          <svg class="icon" aria-hidden="true"><use href="#i-contours"/></svg><span>Contours</span>
-        </button>
-        <button class="home-view" type="button" title="Reset the view and sample">
-          <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span>Reset</span>
-        </button>
+
+      <div class="notes">
+        <p>Forest model inputs</p>
+        <a
+          href="credits.html#sibbork"
+          class="text-link"
+          target="_blank"
+          rel="noopener"
+        >Data &amp; methods<svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
       </div>
-    </div>
-    <div class="notes">
-      <p>Forest model inputs</p>
-      <a href="credits.html#sibbork" class="text-link" target="_blank" rel="noopener">Data &amp; methods<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-    </div>
-    <section class="alternative">
-      <h2>From valley to ridge</h2>
-      <p>The centre of this study area sits at 989 m. A nearby ridge reaches 1,701 m. In SIBBORK, a forest model, I linked each terrain pixel to the environmental data for its location.</p>
-      <p>This example uses public environmental data from Alaska. The Forest layer replays a SIBBORK simulation of a single hectare in the valley, starting on bare ground in 1981.</p>
-      <p>The interactive layers need JavaScript and the terrain data. <a class="text-link" href="sibbork.html">Reload the map</a> or <a class="text-link" href="index.html#sibbork">read about the project</a>.</p>
-    </section>
-  </main>
-</body>
+
+      <section class="alternative">
+        <h2>From valley to ridge</h2>
+        <p>
+          The centre of this study area sits at 989 m. A nearby ridge reaches 1,701 m. In SIBBORK, a forest model, I
+          linked each terrain pixel to the environmental data for its location.
+        </p>
+        <p>
+          This example uses public environmental data from Alaska. The Forest layer replays a SIBBORK simulation of a
+          single hectare in the valley, starting on bare ground in 1981.
+        </p>
+        <p>
+          The interactive layers need JavaScript and the terrain data.
+          <a class="text-link" href="sibbork.html">Reload the map</a> or
+          <a class="text-link" href="index.html#sibbork">read about the project</a>.
+        </p>
+      </section>
+    </main>
+  </body>
 </html>

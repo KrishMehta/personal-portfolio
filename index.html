@@ -1,515 +1,855 @@
 <!doctype html>
 <html lang="en-GB">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Krish Mehta | Computational Science &amp; Software Engineering</title>
-  <meta name="description" content="Krish Mehta is a software engineer and computational science master’s student at the University of Zurich. Explore his forest modelling research at NASA Goddard and his software projects.">
-  <meta name="author" content="Krish Mehta">
-  <meta name="theme-color" content="#fafbf8">
-  <link rel="canonical" href="https://krishvmehta.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Krish Mehta">
-  <meta property="og:description" content="Computational science, forest modelling and software engineering. Based in Zürich, Switzerland.">
-  <meta property="og:url" content="https://krishvmehta.com/">
-  <meta property="og:image" content="https://krishvmehta.com/assets/preview.png">
-  <meta property="og:image:alt" content="Krish Mehta and a contour rendering of the Matterhorn">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script>
-    try {
-      if (localStorage.getItem('km-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    } catch {}
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Krish Mehta",
-    "url": "https://krishvmehta.com/",
-    "sameAs": ["https://github.com/KrishMehta"],
-    "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Virginia"},
-    "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Zurich"},
-    "knowsAbout": ["Computational science", "Software engineering", "Forest modelling"]
-  }
-  </script>
-  <script src="main.js" defer></script>
-  <script src="assets/elevation.js" defer></script>
-  <script src="terrain.js" defer></script>
-</head>
-<body id="top">
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24">
-      <path fill="currentColor" stroke="none" d="M12 .72a11.56 11.56 0 0 0-3.65 22.52c.58.11.79-.25.79-.56v-2.21c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.18 1.19a11.1 11.1 0 0 1 5.8 0c2.2-1.5 3.17-1.19 3.17-1.19.64 1.6.24 2.78.12 3.07a4.5 4.5 0 0 1 1.19 3.11c0 4.44-2.71 5.41-5.29 5.7.42.37.79 1.07.79 2.16v3.21c0 .31.21.68.8.56A11.56 11.56 0 0 0 12 .72Z"/>
-    </symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24">
-      <path d="M20 10c0 5.4-8 12-8 12s-8-6.6-8-12a8 8 0 1 1 16 0Z"/>
-      <circle cx="12" cy="10" r="2.8"/>
-    </symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24">
-      <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
-    </symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>
-    </symbol>
-    <symbol id="i-expand" viewBox="0 0 24 24">
-      <path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/>
-    </symbol>
-    <symbol id="i-zoom-in" viewBox="0 0 24 24">
-      <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/>
-    </symbol>
-    <symbol id="i-zoom-out" viewBox="0 0 24 24">
-      <circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5M7.5 10.5h6"/>
-    </symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke-width="3"/></symbol>
-    <symbol id="i-reset" viewBox="0 0 24 24">
-      <path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/>
-    </symbol>
-    <symbol id="i-contours" viewBox="0 0 24 24">
-      <path d="M3 8c4-1 6-6 11-6s5 4 7 8 2 8-1 10-5-2-10-1S1 20 2 14Q2 10 3 8ZM6 10c3-1 6-7 9-4s7 13 0 10-12 3-9-6ZM10 12c1-2 4-4 4 0Z" stroke-width="1.35"/>
-    </symbol>
-    <symbol id="i-envelope" viewBox="0 0 24 24">
-      <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 8 6.35q1 .8 2 0L21 6"/>
-    </symbol>
-    <symbol id="i-paper" viewBox="0 0 24 24">
-      <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v7h7M8.5 13h7m-7 4h5.2"/>
-    </symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24">
-      <rect x="3" y="3" width="7" height="7" rx="1.25"/><rect x="14" y="3" width="7" height="7" rx="1.25"/>
-      <rect x="3" y="14" width="7" height="7" rx="1.25"/><rect x="14" y="14" width="7" height="7" rx="1.25"/>
-    </symbol>
-    <symbol id="i-rotate" viewBox="0 0 24 24">
-      <path d="M9 12a5.5 5.5 0 1 0 5.5-5.5A5.5 5.5 0 0 0 9 12Z" transform="translate(-2.5 0)"/>
-      <path d="M7.5 8.8C4 9.5 1.5 10.7 1.5 12c0 2.2 4.7 4 10.5 4s10.5-1.8 10.5-4c0-1.35-2.5-2.55-6-3.2M7.5 15.6l-2.3-3M7.5 15.6l-3.3 1.6"/>
-    </symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24">
-      <rect x="8" y="8" width="13" height="13" rx="2.5"/>
-      <path d="M15.5 5V4A2 2 0 0 0 13 2.5H5A2.5 2.5 0 0 0 2.5 5v8A2.5 2.5 0 0 0 5 15.5h.3"/>
-    </symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
-  </svg>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="monogram" href="#top" aria-label="Krish Mehta, back to top">
-        <svg viewBox="0 0 54 32" aria-hidden="true" fill="currentColor">
-          <path d="M1 2h5v13L18 2h6L12 15l9 10V2h4.4L36 18.8 46.6 2H51v28h-5V10.8L36 26l-10-15.2V30h-7L8.6 18.3 6 21v9H1Z"/>
-        </svg>
-      </a>
-      <nav aria-label="Main navigation" id="nav">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="utilities">
-        <p class="location" title="Local time in Zürich, Switzerland">
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon watch">
-            <circle cx="12" cy="12" r="9.7"/>
-            <path class="hours" d="M12 12V7.5"/><path class="minutes" d="M12 12V5.2"/>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Krish Mehta | Computational Science &amp; Software Engineering</title>
+    <meta
+      name="description"
+      content="Krish Mehta is a software engineer and computational science master’s student at the University of Zurich. Explore his forest modelling research at NASA Goddard and his software projects."
+    >
+    <meta name="author" content="Krish Mehta">
+    <meta name="theme-color" content="#fafbf8">
+    <link rel="canonical" href="https://krishvmehta.com/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Krish Mehta">
+    <meta
+      property="og:description"
+      content="Computational science, forest modelling and software engineering. Based in Zürich, Switzerland."
+    >
+    <meta property="og:url" content="https://krishvmehta.com/">
+    <meta property="og:image" content="https://krishvmehta.com/assets/preview.png">
+    <meta property="og:image:alt" content="Krish Mehta and a contour rendering of the Matterhorn">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+      try {
+        if (localStorage.getItem('km-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Krish Mehta",
+        "url": "https://krishvmehta.com/",
+        "sameAs": ["https://github.com/KrishMehta"],
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Virginia" },
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Zurich" },
+        "knowsAbout": ["Computational science", "Software engineering", "Forest modelling"]
+      }
+    </script>
+    <script src="main.js" defer></script>
+    <script src="assets/elevation.js" defer></script>
+    <script src="terrain.js" defer></script>
+  </head>
+
+  <body id="top">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 .72a11.56 11.56 0 0 0-3.65 22.52c.58.11.79-.25.79-.56v-2.21c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.18 1.19a11.1 11.1 0 0 1 5.8 0c2.2-1.5 3.17-1.19 3.17-1.19.64 1.6.24 2.78.12 3.07a4.5 4.5 0 0 1 1.19 3.11c0 4.44-2.71 5.41-5.29 5.7.42.37.79 1.07.79 2.16v3.21c0 .31.21.68.8.56A11.56 11.56 0 0 0 12 .72Z" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5.4-8 12-8 12s-8-6.6-8-12a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19" />
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24">
+        <path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6" />
+      </symbol>
+      <symbol id="i-zoom-in" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.25" />
+        <path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6" />
+      </symbol>
+      <symbol id="i-zoom-out" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.25" />
+        <path d="m16 16 5 5M7.5 10.5h6" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M6 4v16l13-8Z" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M8 4v16M16 4v16" stroke-width="3" />
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M4 11a8 8 0 1 1 2 6M4 5v6h6" />
+      </symbol>
+      <symbol id="i-contours" viewBox="0 0 24 24">
+        <path d="M3 8c4-1 6-6 11-6s5 4 7 8 2 8-1 10-5-2-10-1S1 20 2 14Q2 10 3 8ZM6 10c3-1 6-7 9-4s7 13 0 10-12 3-9-6ZM10 12c1-2 4-4 4 0Z" stroke-width="1.35" />
+      </symbol>
+      <symbol id="i-envelope" viewBox="0 0 24 24">
+        <rect x="2" y="4.5" width="20" height="15" rx="2.5" />
+        <path d="m3 6 8 6.35q1 .8 2 0L21 6" />
+      </symbol>
+      <symbol id="i-paper" viewBox="0 0 24 24">
+        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v7h7M8.5 13h7m-7 4h5.2" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M5 12h14M12 5v14" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M5 19 19 5" />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.25" />
+        <rect x="14" y="3" width="7" height="7" rx="1.25" />
+        <rect x="3" y="14" width="7" height="7" rx="1.25" />
+        <rect x="14" y="14" width="7" height="7" rx="1.25" />
+      </symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24">
+        <path d="M9 12a5.5 5.5 0 1 0 5.5-5.5A5.5 5.5 0 0 0 9 12Z" transform="translate(-2.5 0)" />
+        <path d="M7.5 8.8C4 9.5 1.5 10.7 1.5 12c0 2.2 4.7 4 10.5 4s10.5-1.8 10.5-4c0-1.35-2.5-2.55-6-3.2M7.5 15.6l-2.3-3M7.5 15.6l-3.3 1.6" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2.5" />
+        <path d="M15.5 5V4A2 2 0 0 0 13 2.5H5A2.5 2.5 0 0 0 2.5 5v8A2.5 2.5 0 0 0 5 15.5h.3" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m4 12 5 5L20 6" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M2 8h20M2 16h20" />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="monogram" href="#top" aria-label="Krish Mehta, back to top">
+          <svg viewBox="0 0 54 32" aria-hidden="true" fill="currentColor">
+            <path d="M1 2h5v13L18 2h6L12 15l9 10V2h4.4L36 18.8 46.6 2H51v28h-5V10.8L36 26l-10-15.2V30h-7L8.6 18.3 6 21v9H1Z" />
           </svg>
-          Zürich <time class="clock"></time>
-        </p>
-        <button type="button" class="icon-button theme" hidden aria-label="Switch to dark theme">
-          <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
-        <button type="button" class="icon-button menu" aria-controls="nav" aria-expanded="false" aria-label="Open navigation" hidden>
-          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-  <main class="wrap" id="main">
-    <section class="hero" aria-labelledby="intro">
-      <div class="hello">
-        <h1 id="intro">Krish <span class="surname">Mehta<i>.</i></span></h1>
-        <p class="intro">I’m a software engineer and MSc student in Computational Science at the <a href="#about">University of Zurich</a>.</p>
-        <div class="actions">
-          <a class="button filled" href="mailto:me@krishvmehta.com">Get in touch</a>
-          <a class="button plain" href="Krish-Mehta-CV.pdf" target="_blank" rel="noopener" aria-label="View CV (PDF, opens in a new tab)">
-            <svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>View CV
-          </a>
-          <a class="button plain" href="https://github.com/KrishMehta" target="_blank" rel="noopener noreferrer" title="GitHub profile">
-            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub
-          </a>
+        </a>
+        <nav aria-label="Main navigation" id="nav">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="utilities">
+          <p class="location" title="Local time in Zürich, Switzerland">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon watch">
+            <circle cx="12" cy="12" r="9.7" />
+            <path class="hours" d="M12 12V7.5" /><path class="minutes" d="M12 12V5.2" />
+            </svg>
+            Zürich <time class="clock"></time>
+          </p>
+          <button type="button" class="icon-button theme" hidden aria-label="Switch to dark theme">
+            <svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>
+          </button>
+          <button
+            type="button"
+            class="icon-button menu"
+            aria-controls="nav"
+            aria-expanded="false"
+            aria-label="Open navigation"
+            hidden
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
         </div>
       </div>
-      <div class="terrain-home">
-        <figure class="terrain" aria-label="Terrain model of the Matterhorn, 4,478 metres">
-          <div class="landscape">
-            <svg class="grid" aria-hidden="true" viewBox="0 0 715 468"><path d="M18.9,313.0L381.2,190.0M18.9,313.0L333.8,454.6M45.2,324.8L407.4,201.8M49.1,302.8L364.0,444.3M71.4,336.6L433.7,213.6M79.3,292.5L394.2,434.1M97.6,348.4L459.9,225.4M109.5,282.3L424.4,423.8M123.9,360.2L486.1,237.2M139.7,272.0L454.6,413.6M150.1,372.0L512.4,249.0M169.9,261.8L484.8,403.3M176.4,383.8L538.6,260.8M200.0,251.5L515.0,393.0M202.6,395.6L564.9,272.5M230.2,241.2L545.1,382.8M228.9,407.4L591.1,284.3M260.4,231.0L575.3,372.5M255.1,419.2L617.4,296.1M290.6,220.7L605.5,362.3M281.3,431.0L643.6,307.9M320.8,210.5L635.7,352.0M307.6,442.8L669.8,319.7M351.0,200.2L665.9,341.8M333.8,454.6L696.1,331.5M381.2,190.0L696.1,331.5" stroke-width=".66" opacity=".65"></path><path d="M18.9,313.0L18.9,263.6M381.2,190.0L381.2,158.3M696.1,331.5L696.1,184.4M333.8,454.6L333.8,392.6" stroke-width="1" stroke-dasharray="3 3"></path></svg>
-            <img class="fallback" src="assets/matterhorn.webp" height="936" width="1430" alt="A three-dimensional contour drawing of the Matterhorn and its ridges.">
-            <canvas width="1430" height="936" tabindex="0" role="slider" aria-label="Rotate the Matterhorn" aria-valuenow="0" aria-valuemin="0" aria-valuemax="359" aria-valuetext="0 degrees" aria-describedby="controls"></canvas>
-            <div class="peak" aria-hidden="true">
-              <span class="summit"></span>
-              <svg viewBox="0 0 90 33" preserveAspectRatio="none"><path d="M0 33 33 1H90"/></svg>
-              <div>Matterhorn <span>4,478 m</span></div>
-            </div>
+    </header>
+
+    <main class="wrap" id="main">
+      <section class="hero" aria-labelledby="intro">
+        <div class="hello">
+          <h1 id="intro">Krish <span class="surname">Mehta<i>.</i></span></h1>
+          <p class="intro">
+            I’m a software engineer and MSc student in Computational Science at the
+            <a href="#about">University of Zurich</a>.
+          </p>
+          <div class="actions">
+            <a class="button filled" href="mailto:me@krishvmehta.com">Get in touch</a>
+            <a
+              class="button plain"
+              href="Krish-Mehta-CV.pdf"
+              target="_blank"
+              rel="noopener"
+              aria-label="View CV (PDF, opens in a new tab)"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-paper" /></svg>View CV
+            </a>
+            <a
+              class="button plain"
+              href="https://github.com/KrishMehta"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="GitHub profile"
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub
+            </a>
           </div>
-          <figcaption>
-            <span class="drag-hint">
-              <svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg>
-              <span class="pointer">Drag to rotate</span><span class="touch">Drag or tap to rotate</span>
-            </span>
-            <button class="reset" type="button" hidden>
-              <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reset view
-            </button>
-            <button class="enlarge icon-button" type="button" aria-label="Expand Matterhorn" title="Expand Matterhorn" aria-haspopup="dialog" hidden>
-              <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
-            </button>
-            <span class="static-hint">25 m elevation contours</span>
-            <span id="controls" class="sr-only">Drag horizontally, tap either side or use the arrow keys to rotate. Press Home to reset the view.</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-    <section id="work" class="section projects" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <h2 id="projects-title">Selected work</h2>
-        <button class="toggle-work" type="button" aria-expanded="false" aria-controls="projects" hidden>
-          <span>All projects</span>
-          <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
-        </button>
-      </div>
-      <div class="projects-grid" id="projects">
+        </div>
+        <div class="terrain-home">
+          <figure class="terrain" aria-label="Terrain model of the Matterhorn, 4,478 metres">
+            <div class="landscape">
+              <svg class="grid" aria-hidden="true" viewBox="0 0 715 468">
+                <path d="M18.9,313.0L381.2,190.0M18.9,313.0L333.8,454.6M45.2,324.8L407.4,201.8M49.1,302.8L364.0,444.3M71.4,336.6L433.7,213.6M79.3,292.5L394.2,434.1M97.6,348.4L459.9,225.4M109.5,282.3L424.4,423.8M123.9,360.2L486.1,237.2M139.7,272.0L454.6,413.6M150.1,372.0L512.4,249.0M169.9,261.8L484.8,403.3M176.4,383.8L538.6,260.8M200.0,251.5L515.0,393.0M202.6,395.6L564.9,272.5M230.2,241.2L545.1,382.8M228.9,407.4L591.1,284.3M260.4,231.0L575.3,372.5M255.1,419.2L617.4,296.1M290.6,220.7L605.5,362.3M281.3,431.0L643.6,307.9M320.8,210.5L635.7,352.0M307.6,442.8L669.8,319.7M351.0,200.2L665.9,341.8M333.8,454.6L696.1,331.5M381.2,190.0L696.1,331.5" stroke-width=".66" opacity=".65"></path>
+                <path d="M18.9,313.0L18.9,263.6M381.2,190.0L381.2,158.3M696.1,331.5L696.1,184.4M333.8,454.6L333.8,392.6" stroke-width="1" stroke-dasharray="3 3"></path>
+              </svg>
+              <img
+                class="fallback"
+                src="assets/matterhorn.webp"
+                height="936"
+                width="1430"
+                alt="A three-dimensional contour drawing of the Matterhorn and its ridges."
+              >
+              <canvas
+                width="1430"
+                height="936"
+                tabindex="0"
+                role="slider"
+                aria-label="Rotate the Matterhorn"
+                aria-valuenow="0"
+                aria-valuemin="0"
+                aria-valuemax="359"
+                aria-valuetext="0 degrees"
+                aria-describedby="controls"
+              ></canvas>
+              <div class="peak" aria-hidden="true">
+                <span class="summit"></span>
+                <svg viewBox="0 0 90 33" preserveAspectRatio="none"><path d="M0 33 33 1H90" /></svg>
+                <div>Matterhorn <span>4,478 m</span></div>
+              </div>
+            </div>
+            <figcaption>
+              <span class="drag-hint">
+                <svg class="icon" aria-hidden="true"><use href="#i-rotate" /></svg>
+                <span class="pointer">Drag to rotate</span><span class="touch">Drag or tap to rotate</span>
+              </span>
+              <button class="reset" type="button" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg>Reset view
+              </button>
+              <button
+                class="enlarge icon-button"
+                type="button"
+                aria-label="Expand Matterhorn"
+                title="Expand Matterhorn"
+                aria-haspopup="dialog"
+                hidden
+              >
+                <svg class="icon" aria-hidden="true"><use href="#i-expand" /></svg>
+              </button>
+              <span class="static-hint">25 m elevation contours</span>
+              <span id="controls" class="sr-only">
+                Drag horizontally, tap either side or use the arrow keys to rotate. Press Home to reset the view.
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="work" class="section projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <h2 id="projects-title">Selected work</h2>
+          <button class="toggle-work" type="button" aria-expanded="false" aria-controls="projects" hidden>
+            <span>All projects</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-grid" /></svg>
+          </button>
+        </div>
+        <div class="projects-grid" id="projects">
           <article class="project" id="project-sibbork">
             <div class="cover">
               <img src="assets/sibbork.webp" width="1050" height="700" loading="lazy" alt="">
             </div>
             <a class="demo-link" href="sibbork.html" aria-label="Explore SIBBORK in 3D">
-              <svg aria-hidden="true" class="icon"><use href="#i-rotate"/></svg>Explore in 3D
+              <svg aria-hidden="true" class="icon"><use href="#i-rotate" /></svg>Explore in 3D
             </a>
             <div class="project-body">
               <div class="project-meta"><span>Forest modelling</span><span>2025–26</span></div>
-              <h3><a class="project-link" href="#sibbork"><span>SIBBORK</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
+              <h3><a class="project-link" href="#sibbork"><span>SIBBORK</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
               <p>At NASA Goddard, I brought terrain, soil and climate data into forest simulations, pixel by pixel.</p>
             </div>
+
             <div class="study" id="sibbork">
-              <p>A single point at the centre of a study site can’t capture the differences between a valley floor and a nearby ridge. At NASA Goddard, I changed how SIBBORK prepares its environmental inputs so each pixel in an elevation map can use the data for its location.</p>
-              <a class="button filled demo-button" href="sibbork.html"><svg aria-hidden="true" class="icon"><use href="#i-rotate"></use></svg>Explore Mount Healy in 3D</a>
-              <p>I built a map to check which datasets cover each site, then combined daily climate projections from multiple models into monthly statistics for four scenarios. You can <a class="text-link" href="sibbork.html?layer=forest">follow a hectare of simulated forest</a> in the valley through 2100.</p>
-              <p>This grew out of my capstone at UVA, where I built a pipeline on the Rivanna computing cluster to export elevation maps and fetch NASA weather data in parallel.</p>
-              <ul class="tools" aria-label="Tools and methods"><li>Python</li><li>Slurm</li><li>Google Earth Engine</li><li>Leaflet</li><li>MERRA-2</li><li>SoilGrids</li><li>CMIP6</li></ul>
-              <a class="button plain" href="https://doi.org/10.18130/225m-zs67" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-paper"></use></svg>Read my UVA thesis</a>
+              <p>
+                A single point at the centre of a study site can’t capture the differences between a valley floor and a
+                nearby ridge. At NASA Goddard, I changed how SIBBORK prepares its environmental inputs so each pixel in
+                an elevation map can use the data for its location.
+              </p>
+              <a
+                class="button filled demo-button"
+                href="sibbork.html"
+              ><svg aria-hidden="true" class="icon"><use href="#i-rotate" /></svg>Explore Mount Healy in 3D</a>
+              <p>
+                I built a map to check which datasets cover each site, then combined daily climate projections from
+                multiple models into monthly statistics for four scenarios. You can
+                <a class="text-link" href="sibbork.html?layer=forest">follow a hectare of simulated forest</a> in the
+                valley through 2100.
+              </p>
+              <p>
+                This grew out of my capstone at UVA, where I built a pipeline on the Rivanna computing cluster to export
+                elevation maps and fetch NASA weather data in parallel.
+              </p>
+              <ul class="tools" aria-label="Tools and methods">
+                <li>Python</li>
+                <li>Slurm</li>
+                <li>Google Earth Engine</li>
+                <li>Leaflet</li>
+                <li>MERRA-2</li>
+                <li>SoilGrids</li>
+                <li>CMIP6</li>
+              </ul>
+              <a
+                class="button plain"
+                href="https://doi.org/10.18130/225m-zs67"
+                target="_blank"
+                rel="noopener noreferrer"
+              ><svg aria-hidden="true" class="icon"><use href="#i-paper" /></svg>Read my UVA thesis</a>
             </div>
           </article>
+
           <article class="project" id="project-ixigo">
             <div class="cover">
-              <img src="assets/ixigo.webp" data-banner="assets/ixigo-detail.webp" width="1050" height="700" loading="lazy" alt="">
+              <img
+                src="assets/ixigo.webp"
+                data-banner="assets/ixigo-detail.webp"
+                width="1050"
+                height="700"
+                loading="lazy"
+                alt=""
+              >
             </div>
             <div class="project-body">
               <div class="project-meta"><span>Test automation</span><span>2024</span></div>
-              <h3><a class="project-link" href="#ixigo"><span>ixigo</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
+              <h3><a class="project-link" href="#ixigo"><span>ixigo</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
               <p>A tool that turns screen recordings into mobile app tests, cutting manual testing time by 90%.</p>
             </div>
+
             <div class="study" id="ixigo">
-              <p>During my internship at ixigo, I turned screen recordings into repeatable tests for Android and iOS.</p>
-              <p>I used OpenCV to track motion and pick out key frames. My FastAPI service passed them to ChatGPT and Gemini to generate test cases, which I ran with Appium and Selenium.</p>
+              <p>
+                During my internship at ixigo, I turned screen recordings into repeatable tests for Android and iOS.
+              </p>
+              <p>
+                I used OpenCV to track motion and pick out key frames. My FastAPI service passed them to ChatGPT and
+                Gemini to generate test cases, which I ran with Appium and Selenium.
+              </p>
               <p>We cut manual testing time by 90% and increased test coverage by 50%.</p>
-              <ul class="tools" aria-label="Tools and methods"><li>OpenCV</li><li>FastAPI</li><li>ChatGPT</li><li>Gemini</li><li>Appium</li><li>Selenium</li></ul>
-              <a class="button filled" href="Krish-Mehta-CV.pdf" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-paper"></use></svg>View my CV</a>
+              <ul class="tools" aria-label="Tools and methods">
+                <li>OpenCV</li>
+                <li>FastAPI</li>
+                <li>ChatGPT</li>
+                <li>Gemini</li>
+                <li>Appium</li>
+                <li>Selenium</li>
+              </ul>
+              <a
+                class="button filled"
+                href="Krish-Mehta-CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              ><svg aria-hidden="true" class="icon"><use href="#i-paper" /></svg>View my CV</a>
             </div>
           </article>
+
           <article class="project" id="project-yellowred">
             <div class="cover">
-              <img src="assets/yellowred.webp" data-banner="assets/yellowred-detail.webp" width="1050" height="700" loading="lazy" alt="">
+              <img
+                src="assets/yellowred.webp"
+                data-banner="assets/yellowred-detail.webp"
+                width="1050"
+                height="700"
+                loading="lazy"
+                alt=""
+              >
             </div>
             <div class="project-body">
               <div class="project-meta"><span>Campus safety</span><span>2023–24</span></div>
-              <h3><a class="project-link" href="#yellowred"><span>YellowRed</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
+              <h3><a class="project-link" href="#yellowred"><span>YellowRed</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
               <p>I co-founded YellowRed so UVA students could send alerts and share their location in real time.</p>
             </div>
+
             <div class="study" id="yellowred">
-              <p>After the November 2022 shooting at UVA, my co-founders and I built YellowRed so students could send alerts and share their live location.</p>
-              <p>As CTO, I built the iOS app in SwiftUI and the backend in Node.js. I used Twilio for alerts and Firebase for sign-in and storage.</p>
+              <p>
+                After the November 2022 shooting at UVA, my co-founders and I built YellowRed so students could send
+                alerts and share their live location.
+              </p>
+              <p>
+                As CTO, I built the iOS app in SwiftUI and the backend in Node.js. I used Twilio for alerts and Firebase
+                for sign-in and storage.
+              </p>
               <p>In 2024, we joined UVA’s i.Lab Incubator and received $15,000 in grant funding.</p>
-              <ul class="tools" aria-label="Tools and methods"><li>SwiftUI</li><li>Node.js</li><li>Twilio</li><li>Firebase</li><li>Firestore</li></ul>
-              <a class="button filled" href="https://www.darden.virginia.edu/batten-institute/entrepreneurship/ilab/profiles#:~:text=YellowRed" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-paper"></use></svg>View the 2024 i.Lab cohort</a>
+              <ul class="tools" aria-label="Tools and methods">
+                <li>SwiftUI</li>
+                <li>Node.js</li>
+                <li>Twilio</li>
+                <li>Firebase</li>
+                <li>Firestore</li>
+              </ul>
+              <a
+                class="button filled"
+                href="https://www.darden.virginia.edu/batten-institute/entrepreneurship/ilab/profiles#:~:text=YellowRed"
+                target="_blank"
+                rel="noopener noreferrer"
+              ><svg aria-hidden="true" class="icon"><use href="#i-paper" /></svg>View the 2024 i.Lab cohort</a>
             </div>
           </article>
+
           <article class="project" id="project-rocketbucks">
             <div class="cover">
               <img src="assets/rocketbucks.webp" width="1050" height="700" loading="lazy" alt="">
             </div>
             <div class="project-body">
               <div class="project-meta"><span>Personal finance</span><span>2025</span></div>
-              <h3><a class="project-link" href="#rocketbucks"><span>RocketBucks</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
+              <h3><a class="project-link" href="#rocketbucks"><span>RocketBucks</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
               <p>A personal finance app that groups spending by category and flags recurring charges.</p>
             </div>
+
             <div class="study" id="rocketbucks">
-              <p>I built RocketBucks to make bank transactions easier to read. Users can connect their accounts through Plaid and review their spending in one place.</p>
-              <p>I developed the React and TypeScript interface and the Node.js API. I also added AI-assisted transaction analysis to categorise purchases, spot repeat payments and suggest ways to adjust a budget.</p>
-              <ul class="tools" aria-label="Tools and methods"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>Plaid</li></ul>
-              <a class="button filled" href="https://github.com/KrishMehta/RocketBucks" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"></use></svg>View on GitHub</a>
+              <p>
+                I built RocketBucks to make bank transactions easier to read. Users can connect their accounts through
+                Plaid and review their spending in one place.
+              </p>
+              <p>
+                I developed the React and TypeScript interface and the Node.js API. I also added AI-assisted transaction
+                analysis to categorise purchases, spot repeat payments and suggest ways to adjust a budget.
+              </p>
+              <ul class="tools" aria-label="Tools and methods">
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>Plaid</li>
+              </ul>
+              <a
+                class="button filled"
+                href="https://github.com/KrishMehta/RocketBucks"
+                target="_blank"
+                rel="noopener noreferrer"
+              ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg>View on GitHub</a>
             </div>
           </article>
+
           <article class="project" id="project-rehoos">
             <div class="cover">
               <img src="assets/rehoos.webp" width="1050" height="700" loading="lazy" alt="">
             </div>
             <div class="project-body">
               <div class="project-meta"><span>Campus marketplace</span><span>2025</span></div>
-              <h3><a class="project-link" href="#rehoos"><span>ReHoos</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
+              <h3><a class="project-link" href="#rehoos"><span>ReHoos</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
               <p>A marketplace for UVA students to find new homes for things they no longer need.</p>
             </div>
+
             <div class="study" id="rehoos">
-              <p>I built a campus marketplace where students can list items, search by keyword and narrow results using details from each listing.</p>
-              <p>I added university account verification with Google sign-in, user profiles and private messaging. Students can control what others see and report problems within the app.</p>
-              <ul class="tools" aria-label="Tools and methods"><li>Django</li><li>PostgreSQL</li><li>Google OAuth</li></ul>
-              <a class="button filled" href="https://github.com/KrishMehta/ReHoos" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"></use></svg>View on GitHub</a>
+              <p>
+                I built a campus marketplace where students can list items, search by keyword and narrow results using
+                details from each listing.
+              </p>
+              <p>
+                I added university account verification with Google sign-in, user profiles and private messaging.
+                Students can control what others see and report problems within the app.
+              </p>
+              <ul class="tools" aria-label="Tools and methods">
+                <li>Django</li>
+                <li>PostgreSQL</li>
+                <li>Google OAuth</li>
+              </ul>
+              <a
+                class="button filled"
+                href="https://github.com/KrishMehta/ReHoos"
+                target="_blank"
+                rel="noopener noreferrer"
+              ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg>View on GitHub</a>
             </div>
           </article>
+
           <article class="project" id="project-signspeak">
             <div class="cover">
               <img src="assets/signspeak.webp" width="1050" height="700" loading="lazy" alt="">
             </div>
             <div class="project-body">
               <div class="project-meta"><span>Computer vision</span><span>2025</span></div>
-              <h3><a class="project-link" href="#signspeak"><span>SignSpeak</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
+              <h3><a class="project-link" href="#signspeak"><span>SignSpeak</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
               <p>Recognising American Sign Language hand gestures in real time and turning them into text.</p>
             </div>
+
             <div class="study" id="signspeak">
-              <p>I used MediaPipe and OpenCV to track hand landmarks in live video, then wrote geometric rules to recognise individual signs. The rules use the relative positions of the fingers and palm.</p>
-              <p>I tested these rules on one- and two-handed poses in different lighting conditions. The recogniser displays the corresponding text when it identifies a supported gesture.</p>
-              <ul class="tools" aria-label="Tools and methods"><li>MediaPipe</li><li>OpenCV</li></ul>
-              <a class="button filled" href="https://github.com/KrishMehta/SignSpeak" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"></use></svg>View on GitHub</a>
+              <p>
+                I used MediaPipe and OpenCV to track hand landmarks in live video, then wrote geometric rules to
+                recognise individual signs. The rules use the relative positions of the fingers and palm.
+              </p>
+              <p>
+                I tested these rules on one- and two-handed poses in different lighting conditions. The recogniser
+                displays the corresponding text when it identifies a supported gesture.
+              </p>
+              <ul class="tools" aria-label="Tools and methods">
+                <li>MediaPipe</li>
+                <li>OpenCV</li>
+              </ul>
+              <a
+                class="button filled"
+                href="https://github.com/KrishMehta/SignSpeak"
+                target="_blank"
+                rel="noopener noreferrer"
+              ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg>View on GitHub</a>
             </div>
           </article>
+
           <article class="project" id="project-ml4va">
             <div class="cover">
               <img src="assets/ml4va.webp" width="1050" height="700" loading="lazy" alt="">
             </div>
             <div class="project-body">
               <div class="project-meta"><span>Spatial modelling</span><span>2025</span></div>
-              <h3><a class="project-link" href="#ml4va"><span>ML4VA</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
+              <h3><a class="project-link" href="#ml4va"><span>ML4VA</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
               <p>Mapping patterns of suicide risk across Virginia’s census tracts with machine learning.</p>
             </div>
+
             <div class="study" id="ml4va">
-              <p>I combined public health data from the CDC with the American Community Survey and Social Vulnerability Index. To represent geography, I linked each census tract to its neighbours.</p>
-              <p>I compared logistic regression, gradient-boosted trees and GraphSAGE to see how well each method identified higher-risk census tracts in Virginia.</p>
-              <ul class="tools" aria-label="Tools and methods"><li>GraphSAGE</li><li>Gradient boosting</li><li>Logistic regression</li></ul>
-              <a class="button filled" href="https://github.com/KrishMehta/ML4VA" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"></use></svg>View on GitHub</a>
+              <p>
+                I combined public health data from the CDC with the American Community Survey and Social Vulnerability
+                Index. To represent geography, I linked each census tract to its neighbours.
+              </p>
+              <p>
+                I compared logistic regression, gradient-boosted trees and GraphSAGE to see how well each method
+                identified higher-risk census tracts in Virginia.
+              </p>
+              <ul class="tools" aria-label="Tools and methods">
+                <li>GraphSAGE</li>
+                <li>Gradient boosting</li>
+                <li>Logistic regression</li>
+              </ul>
+              <a
+                class="button filled"
+                href="https://github.com/KrishMehta/ML4VA"
+                target="_blank"
+                rel="noopener noreferrer"
+              ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg>View on GitHub</a>
             </div>
           </article>
+
           <article class="project" id="project-gradebuddy">
             <div class="cover">
               <img src="assets/gradebuddy.webp" width="1050" height="700" loading="lazy" alt="">
             </div>
             <div class="project-body">
               <div class="project-meta"><span>Education</span><span>2024</span></div>
-              <h3><a class="project-link" href="#gradebuddy"><span>GradeBuddy</span><svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg></a></h3>
+              <h3><a class="project-link" href="#gradebuddy"><span>GradeBuddy</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
               <p>A web and iOS tool that uses a teacher’s rubric to give feedback on written answers.</p>
             </div>
+
             <div class="study" id="gradebuddy">
-              <p>I built GradeBuddy at HooHacks, a hackathon at the University of Virginia. The idea was to give students more specific feedback on free responses and essays.</p>
-              <p>The web and iOS apps share a backend. It sends the answer and rubric to a language model, then returns a score and feedback tied to the grading criteria.</p>
-              <ul class="tools" aria-label="Tools and methods"><li>React</li><li>Vite</li><li>SwiftUI</li><li>Node.js</li><li>Firebase</li><li>OpenAI API</li></ul>
-              <a class="button filled" href="https://github.com/KrishMehta/GradeBuddy" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"></use></svg>View on GitHub</a>
+              <p>
+                I built GradeBuddy at HooHacks, a hackathon at the University of Virginia. The idea was to give students
+                more specific feedback on free responses and essays.
+              </p>
+              <p>
+                The web and iOS apps share a backend. It sends the answer and rubric to a language model, then returns a
+                score and feedback tied to the grading criteria.
+              </p>
+              <ul class="tools" aria-label="Tools and methods">
+                <li>React</li>
+                <li>Vite</li>
+                <li>SwiftUI</li>
+                <li>Node.js</li>
+                <li>Firebase</li>
+                <li>OpenAI API</li>
+              </ul>
+              <a
+                class="button filled"
+                href="https://github.com/KrishMehta/GradeBuddy"
+                target="_blank"
+                rel="noopener noreferrer"
+              ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg>View on GitHub</a>
             </div>
           </article>
-      </div>
-    </section>
-    <section id="experience" class="section timeline" aria-labelledby="experience-title">
-      <div class="section-heading">
-        <h2 id="experience-title">Experience</h2>
-        <button class="toggle-roles" type="button" aria-controls="roles" hidden>
-          <span>Expand all</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
-        </button>
-      </div>
-      <div id="roles">
+        </div>
+      </section>
+
+      <section id="experience" class="section timeline" aria-labelledby="experience-title">
+        <div class="section-heading">
+          <h2 id="experience-title">Experience</h2>
+          <button class="toggle-roles" type="button" aria-controls="roles" hidden>
+            <span>Expand all</span><svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg>
+          </button>
+        </div>
+        <div id="roles">
           <details class="role">
             <summary>
               <span class="organisation">NASA Goddard Space Flight Center</span>
               <span class="role-title">GESTAR II Summer Student Researcher</span>
               <span class="when">Jun 2026 <span>–</span> Aug 2026</span>
-              <svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg>
+              <svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg>
             </summary>
             <div class="role-info">
-              <span class="place"><svg aria-hidden="true" class="icon"><use href="#i-pin"></use></svg>Greenbelt, Maryland</span>
-              <p>I worked on SIBBORK, a forest model. I mapped environmental data to elevation pixels, built a searchable map of research sites and prepared climate projections for simulations through 2100.</p>
+              <span class="place">
+                <svg aria-hidden="true" class="icon"><use href="#i-pin" /></svg>Greenbelt, Maryland
+              </span>
+              <p>
+                I worked on SIBBORK, a forest model. I mapped environmental data to elevation pixels, built a searchable
+                map of research sites and prepared climate projections for simulations through 2100.
+              </p>
             </div>
           </details>
+
           <details class="role">
             <summary>
               <span class="organisation">University of Virginia</span>
               <span class="role-title">Capstone Researcher</span>
               <span class="when">Aug 2025 <span>–</span> Dec 2025</span>
-              <svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg>
+              <svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg>
             </summary>
             <div class="role-info">
-              <span class="place"><svg aria-hidden="true" class="icon"><use href="#i-pin"></use></svg>Charlottesville, Virginia</span>
-              <p>I used Python and Slurm to export terrain data from Google Earth Engine on UVA’s Rivanna cluster. I also added parallel downloads of MERRA-2 weather data to SIBBORK. <a class="text-link" href="https://doi.org/10.18130/225m-zs67" target="_blank" rel="noopener noreferrer">Read my thesis</a></p>
+              <span class="place">
+                <svg aria-hidden="true" class="icon"><use href="#i-pin" /></svg>Charlottesville, Virginia
+              </span>
+              <p>
+                I used Python and Slurm to export terrain data from Google Earth Engine on UVA’s Rivanna cluster. I also
+                added parallel downloads of MERRA-2 weather data to SIBBORK.
+                <a class="text-link" href="https://doi.org/10.18130/225m-zs67" target="_blank" rel="noopener noreferrer">Read my thesis</a>
+              </p>
             </div>
           </details>
+
           <details class="role">
             <summary>
               <span class="organisation">Bricksorters</span>
               <span class="role-title">Software Engineering Intern</span>
               <span class="when">Jul 2025 <span>–</span> Aug 2025</span>
-              <svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg>
+              <svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg>
             </summary>
             <div class="role-info">
-              <span class="place"><svg aria-hidden="true" class="icon"><use href="#i-pin"></use></svg>Charlottesville, Virginia</span>
-              <p>I built a system to manage a LEGO inventory, from a React and TypeScript interface to an Express API. I added authentication, logging and automated tests, and packaged the application with Docker.</p>
+              <span class="place">
+                <svg aria-hidden="true" class="icon"><use href="#i-pin" /></svg>Charlottesville, Virginia
+              </span>
+              <p>
+                I built a system to manage a LEGO inventory, from a React and TypeScript interface to an Express API. I
+                added authentication, logging and automated tests, and packaged the application with Docker.
+              </p>
             </div>
           </details>
+
           <details class="role">
             <summary>
               <span class="organisation">ixigo</span>
               <span class="role-title">Software Engineering Intern, AI Products</span>
               <span class="when">Jun 2024 <span>–</span> Aug 2024</span>
-              <svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg>
+              <svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg>
             </summary>
             <div class="role-info">
-              <span class="place"><svg aria-hidden="true" class="icon"><use href="#i-pin"></use></svg>Madrid, Spain</span>
-              <p>I built a tool that turned mobile screen recordings into test cases and ran them on Android and iOS. Using OpenCV, language models and Appium, we reduced manual testing time by 90% and increased test coverage by 50%.</p>
+              <span class="place"><svg aria-hidden="true" class="icon"><use href="#i-pin" /></svg>Madrid, Spain</span>
+              <p>
+                I built a tool that turned mobile screen recordings into test cases and ran them on Android and iOS.
+                Using OpenCV, language models and Appium, we reduced manual testing time by 90% and increased test
+                coverage by 50%.
+              </p>
             </div>
           </details>
+
           <details class="role">
             <summary>
               <span class="organisation">YellowRed</span>
               <span class="role-title">Co-founder &amp; CTO</span>
               <span class="when">May 2023 <span>–</span> Aug 2024</span>
-              <svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg>
+              <svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg>
             </summary>
             <div class="role-info">
-              <span class="place"><svg aria-hidden="true" class="icon"><use href="#i-pin"></use></svg>Charlottesville, Virginia</span>
-              <p>I co-founded YellowRed to help people on campus send alerts and share their location in real time. I built the iOS app in SwiftUI and connected it to Firebase and Twilio. We joined UVA’s i.Lab Incubator and received $15,000 in grant funding.</p>
+              <span class="place">
+                <svg aria-hidden="true" class="icon"><use href="#i-pin" /></svg>Charlottesville, Virginia
+              </span>
+              <p>
+                I co-founded YellowRed to help people on campus send alerts and share their location in real time. I
+                built the iOS app in SwiftUI and connected it to Firebase and Twilio. We joined UVA’s i.Lab Incubator
+                and received $15,000 in grant funding.
+              </p>
             </div>
           </details>
+
           <details class="role">
             <summary>
               <span class="organisation">Singapore Armed Forces</span>
               <span class="role-title">Finance Administrator</span>
               <span class="when">Jan 2021 <span>–</span> Jul 2022</span>
-              <svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg>
+              <svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg>
             </summary>
             <div class="role-info">
-              <span class="place"><svg aria-hidden="true" class="icon"><use href="#i-pin"></use></svg>Singapore</span>
-              <p>I handled procurement for training and daily operations, reviewed internal controls for the 2021 financial year and received the Best Soldier of the Month award in April 2022.</p>
+              <span class="place"><svg aria-hidden="true" class="icon"><use href="#i-pin" /></svg>Singapore</span>
+              <p>
+                I handled procurement for training and daily operations, reviewed internal controls for the 2021
+                financial year and received the Best Soldier of the Month award in April 2022.
+              </p>
             </div>
           </details>
+
           <details class="role">
             <summary>
               <span class="organisation">ArcadianMC</span>
               <span class="role-title">Lead Developer</span>
               <span class="when">May 2018 <span>–</span> Dec 2018</span>
-              <svg aria-hidden="true" class="icon"><use href="#i-plus"></use></svg>
+              <svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg>
             </summary>
             <div class="role-info">
-              <span class="place"><svg aria-hidden="true" class="icon"><use href="#i-pin"></use></svg>Singapore</span>
-              <p>I worked with server administrators to build more than 50 custom plugins and ship weekly updates. A crate plugin I made with a custom interface and opening animation generated over $50,000 in revenue.</p>
+              <span class="place"><svg aria-hidden="true" class="icon"><use href="#i-pin" /></svg>Singapore</span>
+              <p>
+                I worked with server administrators to build more than 50 custom plugins and ship weekly updates. A
+                crate plugin I made with a custom interface and opening animation generated over $50,000 in revenue.
+              </p>
             </div>
           </details>
+        </div>
+      </section>
+
+      <section id="about" class="section bio" aria-labelledby="about-title">
+        <div>
+          <h2 id="about-title">About me</h2>
+          <p>
+            I went to school in Singapore and studied computer science at the University of Virginia. At UVA, I
+            co-founded YellowRed, a campus safety app. Later, I studied how different ideas of safety shaped the
+            university’s own app.
+          </p>
+          <p>
+            For my
+            <a class="text-link" href="https://doi.org/10.18130/225m-zs67" target="_blank" rel="noopener noreferrer">engineering capstone</a>,
+            I used UVA’s Rivanna computing cluster to prepare elevation maps for forest simulations. The
+            <a class="text-link" href="#top">Matterhorn at the top of this page</a> uses the same kind of data. Each
+            contour traces a line of equal elevation.
+          </p>
+          <p>
+            I now live in Zürich. Outside of work, I like to hike, ski and play tennis. I also follow Formula 1 and
+            practise latte art.
+          </p>
+        </div>
+        <div class="education">
+          <h3>Education</h3>
+          <ol>
+            <li>
+              <h4>University of Zurich</h4>
+              <p>MSc in Computational Science</p>
+              <small>2026 – 2028 (expected)</small>
+            </li>
+            <li>
+              <h4>University of Virginia</h4>
+              <p>BS in Computer Science</p>
+              <p>Minors in Applied Mathematics and General Business</p>
+              <small>2022 – 2026</small>
+            </li>
+            <li>
+              <h4>United World College of South East Asia</h4>
+              <p>International Baccalaureate Diploma</p>
+              <small>2018 – 2020</small>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact" aria-labelledby="contact-title">
+        <div class="contact-map" aria-hidden="true"></div>
+        <div class="contact-copy">
+          <h2 id="contact-title">Get in <em>touch<span>.</span></em></h2>
+          <div class="email-row">
+            <a href="mailto:me@krishvmehta.com" class="email">me@krishvmehta.com</a>
+            <button
+              class="copy icon-button"
+              type="button"
+              aria-label="Copy email address"
+              title="Copy email address"
+              hidden
+            >
+              <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+            </button>
+            <span role="status" class="copy-status"></span>
+          </div>
+          <div class="actions">
+            <a
+              class="button plain"
+              href="https://github.com/KrishMehta"
+              target="_blank"
+              rel="noopener noreferrer"
+            ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg>GitHub</a>
+            <a
+              href="Krish-Mehta-CV.pdf"
+              class="button plain"
+              download
+            ><svg aria-hidden="true" class="icon"><use href="#i-paper" /></svg>Download CV</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span>© <span class="year">2026</span> Krish Mehta</span>
+      <a href="credits.html">Site credits</a>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <dialog class="project-dialog">
+      <div class="dialog-inner">
+        <button class="icon-button close" type="button" aria-label="Close project" autofocus>
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+        <div class="dialog-content"></div>
       </div>
-    </section>
-    <section id="about" class="section bio" aria-labelledby="about-title">
-      <div>
-        <h2 id="about-title">About me</h2>
-        <p>I went to school in Singapore and studied computer science at the University of Virginia. At UVA, I co-founded YellowRed, a campus safety app. Later, I studied how different ideas of safety shaped the university’s own app.</p>
-        <p>For my <a class="text-link" href="https://doi.org/10.18130/225m-zs67" target="_blank" rel="noopener noreferrer">engineering capstone</a>, I used UVA’s Rivanna computing cluster to prepare elevation maps for forest simulations. The <a class="text-link" href="#top">Matterhorn at the top of this page</a> uses the same kind of data. Each contour traces a line of equal elevation.</p>
-        <p>I now live in Zürich. Outside of work, I like to hike, ski and play tennis. I also follow Formula 1 and practise latte art.</p>
-      </div>
-      <div class="education">
-        <h3>Education</h3>
-        <ol>
-          <li>
-            <h4>University of Zurich</h4>
-            <p>MSc in Computational Science</p>
-            <small>2026 – 2028 (expected)</small>
-          </li>
-          <li>
-            <h4>University of Virginia</h4>
-            <p>BS in Computer Science</p>
-            <p>Minors in Applied Mathematics and General Business</p>
-            <small>2022 – 2026</small>
-          </li>
-          <li>
-            <h4>United World College of South East Asia</h4>
-            <p>International Baccalaureate Diploma</p>
-            <small>2018 – 2020</small>
-          </li>
-        </ol>
-      </div>
-    </section>
-    <section id="contact" class="section contact" aria-labelledby="contact-title">
-      <div class="contact-map" aria-hidden="true"></div>
-      <div class="contact-copy">
-        <h2 id="contact-title">Get in <em>touch<span>.</span></em></h2>
-        <div class="email-row">
-          <a href="mailto:me@krishvmehta.com" class="email">me@krishvmehta.com</a>
-          <button class="copy icon-button" type="button" aria-label="Copy email address" title="Copy email address" hidden>
-            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+    </dialog>
+
+    <dialog class="atlas" id="atlas" aria-labelledby="atlas-title" aria-describedby="atlas-description">
+      <div class="atlas-top">
+        <div>
+          <h2 id="atlas-title">Matterhorn</h2>
+          <p id="atlas-description">4,478 m <span>Swiss Alps</span></p>
+        </div>
+        <div class="view-tools">
+          <button
+            class="zoom-atlas icon-button"
+            type="button"
+            aria-label="Zoom in"
+            title="Zoom in"
+            aria-keyshortcuts="+ -"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-zoom-in" /></svg>
           </button>
-          <span role="status" class="copy-status"></span>
+          <button
+            class="exit-atlas icon-button"
+            type="button"
+            autofocus
+            aria-label="Close mountain view"
+            title="Close mountain view"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+          </button>
         </div>
-        <div class="actions">
-          <a class="button plain" href="https://github.com/KrishMehta" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"/></svg>GitHub</a>
-          <a href="Krish-Mehta-CV.pdf" class="button plain" download><svg aria-hidden="true" class="icon"><use href="#i-paper"/></svg>Download CV</a>
+      </div>
+      <span id="atlas-guide" class="sr-only">
+        Drag horizontally, tap either side or use the arrow keys to rotate. Use plus or minus to zoom. Home resets the
+        view. Escape closes it.
+      </span>
+      <div class="atlas-stage"><div class="atlas-surface ready"></div></div>
+      <div class="atlas-bottom">
+        <div class="orientation" aria-hidden="true">
+          <svg class="compass" viewBox="-25 -25 50 50">
+            <circle r="22" fill="none" stroke="currentColor" stroke-width=".7" opacity=".35" />
+            <path d="M-22 0h3m38 0h3M0 19v3" stroke="currentColor" />
+            <path d="M0 -16 4 0H-4Z" fill="var(--accent)" />
+            <path d="M0 16 4 0H-4Z" fill="currentColor" />
+          </svg>
+          <div class="bearing">N</div>
         </div>
+        <div class="atlas-tools" role="group" aria-label="Mountain controls">
+          <button class="spin" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-play" /></svg><span>Auto-rotate</span>
+          </button>
+          <button class="lines" type="button" aria-pressed="true">
+            <svg class="icon" aria-hidden="true"><use href="#i-contours" /></svg><span>Contours</span>
+          </button>
+          <button class="home-view" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#i-reset" /></svg><span>Reset</span>
+          </button>
+        </div>
+        <a class="data-source text-link" href="credits.html" target="_blank" rel="noopener">Terrain data</a>
       </div>
-    </section>
-  </main>
-  <footer class="wrap">
-    <span>© <span class="year">2026</span> Krish Mehta</span>
-    <a href="credits.html">Site credits</a>
-    <a href="#top">Back to top</a>
-  </footer>
-  <dialog class="project-dialog">
-    <div class="dialog-inner">
-      <button class="icon-button close" type="button" aria-label="Close project" autofocus>
-        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
-      </button>
-      <div class="dialog-content"></div>
-    </div>
-  </dialog>
-  <dialog class="atlas" id="atlas" aria-labelledby="atlas-title" aria-describedby="atlas-description">
-    <div class="atlas-top">
-      <div>
-        <h2 id="atlas-title">Matterhorn</h2>
-        <p id="atlas-description">4,478 m <span>Swiss Alps</span></p>
-      </div>
-      <div class="view-tools">
-        <button class="zoom-atlas icon-button" type="button" aria-label="Zoom in" title="Zoom in" aria-keyshortcuts="+ -">
-          <svg class="icon" aria-hidden="true"><use href="#i-zoom-in"/></svg>
-        </button>
-        <button class="exit-atlas icon-button" type="button" autofocus aria-label="Close mountain view" title="Close mountain view">
-          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
-        </button>
-      </div>
-    </div>
-    <span id="atlas-guide" class="sr-only">Drag horizontally, tap either side or use the arrow keys to rotate. Use plus or minus to zoom. Home resets the view. Escape closes it.</span>
-    <div class="atlas-stage"><div class="atlas-surface ready"></div></div>
-    <div class="atlas-bottom">
-      <div class="orientation" aria-hidden="true">
-        <svg class="compass" viewBox="-25 -25 50 50">
-          <circle r="22" fill="none" stroke="currentColor" stroke-width=".7" opacity=".35"/>
-          <path d="M-22 0h3m38 0h3M0 19v3" stroke="currentColor"/>
-          <path d="M0 -16 4 0H-4Z" fill="var(--accent)"/>
-          <path d="M0 16 4 0H-4Z" fill="currentColor"/>
-        </svg>
-        <div class="bearing">N</div>
-      </div>
-      <div class="atlas-tools" role="group" aria-label="Mountain controls">
-        <button class="spin" type="button">
-          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Auto-rotate</span>
-        </button>
-        <button class="lines" type="button" aria-pressed="true">
-          <svg class="icon" aria-hidden="true"><use href="#i-contours"/></svg><span>Contours</span>
-        </button>
-        <button class="home-view" type="button">
-          <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span>Reset</span>
-        </button>
-      </div>
-      <a class="data-source text-link" href="credits.html" target="_blank" rel="noopener">Terrain data</a>
-    </div>
-  </dialog>
-</body>
+    </dialog>
+  </body>
 </html>
