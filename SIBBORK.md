@@ -2,6 +2,8 @@
 
 The [Mount Healy explorer](https://krishvmehta.com/sibbork) compares terrain, climate and soil inputs across an 8 × 8 km area. The [forest view](https://krishvmehta.com/sibbork?layer=forest&year=2050&scenario=ssp585) replays a precomputed SIBBORK simulation of one hectare in the valley. Changing the map controls does not rerun the model.
 
+![Simulated valley forest in 2050 under SSP5-8.5 with 307 live trees](docs/images/forest.png)
+
 ## Explore the Map
 
 Drag to rotate the terrain or use the arrow keys. Tap a plot or tree to inspect it. Hold Shift and use the arrows to move the selection. Press Home to reset the view.
@@ -28,7 +30,9 @@ Check both themes on desktop and phone. Compare a winter temperature, a missing 
 
 ## Regenerate the Datasets
 
-The checked-in assets are sufficient for a normal build. To refresh them, use the SIBBORK Python environment with GDAL, rasterio, pyproj, SciPy, NumPy, requests, h5py, pandas, Matplotlib and xarray. Install `curl` and use a clean checkout of [`above-sibbork` at `b160bc5`](https://github.com/KrishMehta/above-sibbork/tree/b160bc5897e03dd3beffd9f53854d43944bb7df2) for the soil imports.
+The demo, tests and build use the data in [`assets/`](assets/). Regenerating the soil inputs and forest replay requires access to the private `above-sibbork` repository. Use a clean checkout at `b160bc5897e03dd3beffd9f53854d43944bb7df2` for the soil imports and the simulator.
+
+Install `curl` and use the SIBBORK Python environment with GDAL, rasterio, pyproj, SciPy, NumPy, requests, h5py, pandas, Matplotlib and xarray.
 
 Set the paths below and run the commands from the portfolio root. Keep the cache outside the repository. The first run downloads public data, including many small byte ranges for climate. Reuse the cache on later runs.
 

@@ -1,7 +1,7 @@
 """Build Mount Healy soil inputs with the reference SIBBORK preprocessing code.
 
 Use the SIBBORK Python environment (including GDAL, rasterio and SciPy) and a
-clean checkout of https://github.com/KrishMehta/above-sibbork at b160bc5.
+clean checkout of the private above-sibbork repository at b160bc5.
 Run from the portfolio root, keeping inputs and scratch files outside the site.
 
     PYTHONPATH=/path/to/above-sibbork/source python scripts/prepare_soil.py /tmp/healy
