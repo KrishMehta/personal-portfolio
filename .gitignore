@@ -19,3 +19,19 @@ KrishMehta_CV*.pdf
 Launch.md
 *.zip
 *.tar.gz
+
+# Local climate downloads and intermediate Mount Healy data
+.cache/
+/cckp-climate.json
+/healy-cache/
+/months/
+/climate.json
+/soil.json
+/stand/
+/stand.json
+/stand-ssp*.json
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.tif
