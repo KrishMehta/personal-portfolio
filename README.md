@@ -1,10 +1,10 @@
-# Krish Mehta
+# Personal Portfolio
 
-Source for [krishvmehta.com](https://krishvmehta.com/). The site uses HTML, CSS and JavaScript with locally hosted fonts and terrain data. There are no third-party build dependencies.
+This repository contains the [portfolio](https://krishvmehta.com/), public CV, credits and [Mount Healy demo](https://krishvmehta.com/sibbork). The site uses HTML, CSS and JavaScript with locally hosted fonts and terrain data. There are no third-party build dependencies.
 
 ## Preview
 
-Open `index.html` directly, or run the production build with Node.js and serve the result at [localhost:8000](http://localhost:8000/).
+Open `index.html` directly, or run the portfolio build with Node.js and serve the result at [localhost:8000](http://localhost:8000/).
 
 ```sh
 node scripts/build.mjs
@@ -29,7 +29,7 @@ The overview uses a fixed Copernicus DEM. `healy-inputs.js` resolves SoilGrids a
 
 `forest.js` displays precomputed annual SIBBORK output for one hectare at the Valley point. It loads the tree dataset on first use. Coordinates are metres east and south of the northwest corner. Each tree record contains x, y, height in metres, diameter at breast height in cm, and a species index. The biomass graph uses the same vertical scale for every pathway. Plot-level weather and soil settings are part of the saved run. The map's inspection controls do not rerun SIBBORK.
 
-### Checking the explorer
+### Check the Explorer
 
 ```sh
 node --test scripts/healy.test.mjs
@@ -38,7 +38,7 @@ node scripts/build.mjs
 
 Review the light and dark themes at desktop and phone widths. Try a winter temperature, a missing soil pixel, the 2020/2021 transition, playback and tree selection. See the public [data and methods](https://krishvmehta.com/credits#sibbork) for source credits, resolutions and limitations.
 
-### Regenerating the datasets
+### Regenerate the Datasets
 
 The checked-in assets are sufficient for a normal build. New visits open the climate controls at July 2050 with the reference driver’s SSP5-8.5 pathway. To refresh them, use the SIBBORK Python environment with GDAL, rasterio, pyproj, SciPy, NumPy, requests, h5py, xarray and curl. Use an external cache. The first run retrieves public data, including many small byte ranges for climate, and can take a while. Reuse the cache to avoid downloading it again.
 
@@ -65,8 +65,8 @@ The launch script configures a temporary copy of the option 8 climate driver for
 
 ## Publishing
 
-Push to `main` on GitHub to deploy. The [Vercel project](https://vercel.com/krishs-projects-cacf4ecf/krishvmehta-com/deployments) builds each push and assigns successful production deployments to [krishvmehta.com](https://krishvmehta.com/) and [www.krishvmehta.com](https://www.krishvmehta.com/). Other branches have automatic deployments disabled in `vercel.json`.
+Push to `main` to update the portfolio at [krishvmehta.com](https://krishvmehta.com/). [Vercel](https://vercel.com/krishs-projects-cacf4ecf/krishvmehta-personal-portfolio/deployments) runs the explorer tests and builds `dist/` from the public pages, styles, scripts, CV and assets. A failed build leaves the previous deployment in place.
 
-The build recreates `dist/` from root HTML, CSS and JavaScript, the public CV, `robots.txt`, `sitemap.xml` and supported files in `assets/`. Keep those files public-safe. For new file types, update the list in `scripts/build.mjs`. Edit the source files directly. Generated files in `dist/` stay out of Git.
+The [website repository](https://github.com/KrishMehta/krishvmehta.com) owns the domain, redirects, `robots.txt` and `sitemap.xml`. It routes portfolio requests to this project's production deployment. No files need to be copied to another repository. Update the sitemap there when adding an indexed page.
 
-If a build fails, the last successful deployment stays live. Check the Vercel build log, fix the issue and push again. To undo a published change, revert its commit on `main` and push the revert.
+Keep private files, local data caches and the original CV outside the public build. Use `git revert` on `main` and push to undo a portfolio change.
