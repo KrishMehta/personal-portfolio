@@ -20,6 +20,7 @@ function collect(dir) {
     if (entry.isFile() && (dir ? asset : rootFile).test(entry.name)) files.add(path);
   }
 }
+
 collect('');
 for (const file of ['index.html', 'credits.html', 'sibbork.html', 'Krish-Mehta-CV.pdf']) {
   if (!files.has(file)) throw new Error('Missing ' + file);
