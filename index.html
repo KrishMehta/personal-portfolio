@@ -313,46 +313,56 @@
             </div>
           </article>
 
-          <article class="project" id="project-ixigo">
+          <article class="project" id="project-gauntlet">
             <div class="cover">
               <img
-                src="assets/ixigo.webp"
-                data-banner="assets/ixigo-detail.webp"
+                src="assets/gauntlet.webp"
+                data-banner="assets/gauntlet-detail.webp"
                 width="1050"
                 height="700"
                 loading="lazy"
                 alt=""
               >
             </div>
+            <a class="demo-link" href="https://krishvmehta.com/the-gauntlet" aria-label="Play The Gauntlet">
+              <svg aria-hidden="true" class="icon"><use href="#i-play" /></svg>Play game
+            </a>
             <div class="project-body">
-              <div class="project-meta"><span>Test automation</span><span>2024</span></div>
-              <h3><a class="project-link" href="#ixigo"><span>ixigo</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
-              <p>A tool that turns screen recordings into mobile app tests, cutting manual testing time by 90%.</p>
+              <div class="project-meta"><span>Game development</span><span>2026</span></div>
+              <h3><a class="project-link" href="#gauntlet"><span>The Gauntlet</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
+              <p>A 3D climbing game where you swing between iron spheres and race up a cliff against the clock.</p>
             </div>
 
-            <div class="study" id="ixigo">
+            <div class="study" id="gauntlet">
               <p>
-                During my internship at ixigo, I turned screen recordings into repeatable tests for Android and iOS.
+                I built a browser game inspired by the obstacle course in Rebecca Yarros’s <em>Fourth Wing</em>.
+                The climb takes you from a rotating log above the valley to a near-vertical wall at the summit.
+              </p>
+              <a
+                class="button filled demo-button"
+                href="https://krishvmehta.com/the-gauntlet"
+              ><svg aria-hidden="true" class="icon"><use href="#i-play" /></svg>Play The Gauntlet</a>
+              <p>
+                I modelled each hanging sphere as a pendulum. When you grab one, your momentum changes its swing.
+                How far you jump depends on when you let go.
               </p>
               <p>
-                I used OpenCV to track motion and pick out key frames. My FastAPI service passed them to ChatGPT and
-                Gemini to generate test cases, which I ran with Appium and Selenium.
+                You can practise individual obstacles or race a ghost of your best run. The rider you choose
+                determines which dragons meet you at the summit.
               </p>
-              <p>We cut manual testing time by 90% and increased test coverage by 50%.</p>
               <ul class="tools" aria-label="Tools and methods">
-                <li>OpenCV</li>
-                <li>FastAPI</li>
-                <li>ChatGPT</li>
-                <li>Gemini</li>
-                <li>Appium</li>
-                <li>Selenium</li>
+                <li>TypeScript</li>
+                <li>Three.js</li>
+                <li>WebGL 2</li>
+                <li>Vite</li>
+                <li>Playwright</li>
               </ul>
               <a
-                class="button filled"
-                href="Krish-Mehta-CV.pdf"
+                class="button plain"
+                href="https://github.com/KrishMehta/the-gauntlet"
                 target="_blank"
                 rel="noopener noreferrer"
-              ><svg aria-hidden="true" class="icon"><use href="#i-paper" /></svg>View my CV</a>
+              ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg>View on GitHub</a>
             </div>
           </article>
 
@@ -396,6 +406,49 @@
                 target="_blank"
                 rel="noopener noreferrer"
               ><svg aria-hidden="true" class="icon"><use href="#i-paper" /></svg>View the 2024 i.Lab cohort</a>
+            </div>
+          </article>
+
+          <article class="project" id="project-ixigo">
+            <div class="cover">
+              <img
+                src="assets/ixigo.webp"
+                data-banner="assets/ixigo-detail.webp"
+                width="1050"
+                height="700"
+                loading="lazy"
+                alt=""
+              >
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span>Test automation</span><span>2024</span></div>
+              <h3><a class="project-link" href="#ixigo"><span>ixigo</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
+              <p>A tool that turns screen recordings into mobile app tests, cutting manual testing time by 90%.</p>
+            </div>
+
+            <div class="study" id="ixigo">
+              <p>
+                During my internship at ixigo, I turned screen recordings into repeatable tests for Android and iOS.
+              </p>
+              <p>
+                I used OpenCV to track motion and pick out key frames. My FastAPI service passed them to ChatGPT and
+                Gemini to generate test cases, which I ran with Appium and Selenium.
+              </p>
+              <p>We cut manual testing time by 90% and increased test coverage by 50%.</p>
+              <ul class="tools" aria-label="Tools and methods">
+                <li>OpenCV</li>
+                <li>FastAPI</li>
+                <li>ChatGPT</li>
+                <li>Gemini</li>
+                <li>Appium</li>
+                <li>Selenium</li>
+              </ul>
+              <a
+                class="button filled"
+                href="Krish-Mehta-CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              ><svg aria-hidden="true" class="icon"><use href="#i-paper" /></svg>View my CV</a>
             </div>
           </article>
 

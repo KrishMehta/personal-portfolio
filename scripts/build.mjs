@@ -36,10 +36,14 @@ for (const path of files) {
     ? /url\(\s*['"]?([^'")\s]+)['"]?\s*\)/gi
     : /\s(?:href|src|data-banner|data-records|property="og:image"\s+content)\s*=\s*["']([^"']+)["']/gi;
   const base = new URL(path, 'https://krishvmehta.com/');
-  for (const [, value] of readFileSync(path, 'utf8').matchAll(references)) {
+  for (const [reference, value] of readFileSync(path, 'utf8').matchAll(references)) {
     if (value.startsWith('#')) continue;
     const resolved = new URL(value, base);
     if (resolved.origin !== base.origin) continue;
+    // The game has its own deployment, including when the portfolio is previewed locally.
+    if (path === 'index.html' && /^\shref\s*=/i.test(reference) && value === 'https://krishvmehta.com/the-gauntlet') {
+      continue;
+    }
     const target = decodeURIComponent(resolved.pathname.slice(1)) || 'index.html';
     if (!files.has(target) && !files.has(target + '.html')) {
       throw new Error(path + ' links to a missing file: ' + value);

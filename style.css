@@ -626,21 +626,9 @@ h1 {
 
 .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.6rem var(--gap); }
 
-@media screen and (45rem < width < 64rem) {
-  .projects:has(.toggle-work[aria-expanded="true"]) .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media screen and (min-width: 64rem) {
-  .projects:has(.toggle-work[aria-expanded="true"]) .projects-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 .project { position: relative; --tone: #475651; }
 #project-sibbork, #project-ml4va { --tone: #34483d; }
-#project-ixigo, #project-signspeak { --tone: #354a51; }
+#project-gauntlet, #project-ixigo, #project-signspeak { --tone: #354a51; }
 #project-yellowred, #project-rocketbucks { --tone: #644638; }
 #project-rehoos { --tone: #5e513a; }
 
