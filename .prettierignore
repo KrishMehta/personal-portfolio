@@ -1,0 +1,11 @@
+# Check only hand-written scripts and configuration.
+*
+!*/
+!scripts/*.mjs
+!/.prettierrc.json
+!/vercel.json
+!/*.js
+
+assets/
+dist/
+node_modules/
