@@ -20,18 +20,17 @@ regeneration and mortality follow the reference driver. Both live stem counts
 and stand totals describe the same end-of-year DBH records. This example
 uses gridded environmental inputs and does not reconstruct an observed forest.
 """
-
 import argparse
-from datetime import date, timedelta
-from io import BytesIO
 import json
 import os
-from pathlib import Path
 import random
 import re
 import runpy
 import subprocess
 import sys
+from datetime import date, timedelta
+from io import BytesIO
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -64,6 +63,7 @@ def terrain(cache):
                   dst_transform=transform, resampling=Resampling.bilinear, dst_nodata=np.nan)
     if not np.isfinite(grid).all():
         raise ValueError("The public elevation raster does not cover the entire stand")
+
     with rasterio.open(DEM, "w", driver="GTiff", count=1, width=SIDE, height=SIDE,
                        dtype="float32", transform=transform, crs=CRS, nodata=np.nan) as dest:
         dest.write(grid, 1)
@@ -104,6 +104,7 @@ def build_site_cache(cache):
     daily, cloud = climate(cache)
     site = Path(utils.get_site_cache())
     site.mkdir()
+
     for key in ("merra2", "soilgrids", "cloudiness"):
         tiles = utils._tiles_for_dem_cache_dataset(DEM, key)
         jobs, _, _ = utils.named_tiles_for_dem(DEM, tiles)
@@ -112,6 +113,7 @@ def build_site_cache(cache):
                 raise ValueError("Expected four SoilGrids windows")
         elif len(jobs) != 1 or tuple(jobs[0][:2]) != (63.5, -148.75):
             raise ValueError(f"Unexpected {key} grid assignment")
+
         for _, _, lat, lon in jobs:
             path = Path(utils._fixed_dem_cache_path(site, key, lat, lon))
             if key == "merra2":
@@ -125,26 +127,30 @@ def build_site_cache(cache):
 
 def projection_cache(cache, scenario):
     """Write only the valley's cache, using the same four-decimal climate fields as the map."""
-    import cmip6
     import pandas as pd
-    import utils
     import xarray as xr
+
+    import cmip6
+    import utils
 
     tiles = utils.get_cmip6_tiles_for_dem(DEM)
     if len(tiles) != 1 or tuple(tiles[0]) != (63.625, -148.875):
         raise ValueError(f"Unexpected CMIP6 grid assignment {tiles}")
     records, _, _ = utils.named_tiles_for_dem(DEM, tiles)
     _, _, lat, lon = records[0]
+
     data = json.loads((cache / "climate.json").read_bytes())
     rows = np.asarray(data[scenario][3], dtype=float)  # SE of the map's four cells
     if rows.shape != (960, 4) or not np.isfinite(rows).all() or (rows[:, 1:] < 0).any():
         raise ValueError(f"Invalid {scenario} monthly statistics")
+
     fields = ("tas", "tas_std", "pr", "pr_std")
     ds = xr.Dataset({name: ("time", row, {"units": unit})
                      for name, row, unit in zip(fields, rows.T, ("degC", "degC", "cm", "cm"))},
                     coords={"time": pd.date_range("2021-01-01", periods=960, freq="MS")})
     ds["model_count"] = ("time", np.full(960, MODEL_COUNT, dtype=np.int16))
     cmip6.validate_site_dataset(ds, STOP + 1, FUTURE_END + 1)
+
     path = cmip6.site_cache_path(utils.get_site_cache(), scenario.upper(), lat, lon,
                                  STOP + 1, FUTURE_END + 1)
     path.parent.mkdir(parents=True)
@@ -168,6 +174,7 @@ def simulate(source, scenario):
     else:
         # No projections are needed for a run ending in 2020.
         settings["CMIP6_TILE_RECORDS"] = ()
+
     for name, value in settings.items():
         text, count = re.subn(rf"^{name}\s*=.*$", lambda _: f"{name} = {value!r}",
                               text, flags=re.MULTILINE)
@@ -184,8 +191,8 @@ def simulate(source, scenario):
         original_seed(seeds.getrandbits(32) if value is None else value)
 
     script = str(source / "sibbork.py")
-    with patch.object(np.random, "seed", repeatable), patch.object(
-            sys, "argv", [script, "stand.py", "stand.h5"]):
+    with patch.object(np.random, "seed", repeatable), \
+         patch.object(sys, "argv", [script, "stand.py", "stand.h5"]):
         return runpy.run_path(script, run_name="__main__")["driver"]
 
 
@@ -196,14 +203,17 @@ def summarize(driver):
     names = driver["species_code_to_name"]
     frames = []
     prior = 0
+
     with h5py.File("stand.h5", "r") as f:
         for year in range(START, driver["sim_stop_year"] + 1):
             key = str(year)
             dbh = f["DBH"][key][:].ravel()
             codes = f["SpeciesCode"][key][:].ravel()
             positions = hdf_analysis.compute_combined_stem_map(f, driver, year=year)
+
             trees = []
             basal = biomass = recruits = 0
+
             # Use live, post-regeneration DBH for all properties. The separate
             # HDF5 BasalArea and Biomass groups refer to earlier in the step.
             for i in np.flatnonzero(dbh > 0):
@@ -218,6 +228,7 @@ def summarize(driver):
                 recruits += int(born == year)
                 if not (0 <= x < 100 and 0 <= y < 100 and height > 0 and 0 <= code < len(names)):
                     raise ValueError(f"Invalid tree in {year}")
+
                 # Metres east and south of NW corner, height in m, diameter
                 # at breast height in cm, zero-based index into species.
                 trees.append([round(x, 2), round(y, 2), round(height, 2), round(d, 3), code])
@@ -225,10 +236,13 @@ def summarize(driver):
             stems = len(trees)
             if not np.isfinite(dbh).all() or stems > prior + recruits:
                 raise ValueError(f"Invalid live stem accounting in {year}")
-            frames.append(dict(year=year, stems=stems, recruits=recruits, deaths=prior + recruits - stems,
+
+            frames.append(dict(year=year, stems=stems, recruits=recruits,
+                               deaths=prior + recruits - stems,
                                basalArea=round(basal, 5), biomassKg=round(biomass, 2),
                                gdd=round(float(f["DegreeDays"][key][:].mean()), 2), trees=trees))
             prior = stems
+
     return dict(lat=round(driver["LAT"], 8), lon=round(driver["LON"], 8), side=SIDE, step=STEP,
                 elevation=driver["DEM_mat"].round(2).ravel().tolist(), species=names, frames=frames)
 
@@ -238,25 +252,32 @@ def main():
     parser.add_argument("repository", type=Path, help="Local git checkout of above-sibbork")
     parser.add_argument("cache", type=Path, help="Public input files")
     parser.add_argument("output", type=Path, help="Destination JSON")
-    parser.add_argument("--scenario", choices=SCENARIOS, help="Continue the historical run through 2100")
-    parser.add_argument("--history", type=Path, help="Baseline JSON to verify the historical trajectory")
+    parser.add_argument("--scenario", choices=SCENARIOS,
+                        help="Continue the historical run through 2100")
+    parser.add_argument("--history", type=Path,
+                        help="Baseline JSON to verify the historical trajectory")
     args = parser.parse_args()
+
     if bool(args.scenario) != bool(args.history):
         parser.error("Use --scenario and --history together")
     if args.history and args.history.resolve() == args.output.resolve():
         parser.error("The historical and projection files must be separate")
+
     cache = args.cache.resolve()
-    archive = subprocess.check_output(
-        ["git", "-C", str(args.repository), "archive", "--format=zip", COMMIT, "source"])
+    archive = subprocess.check_output(["git", "-C", str(args.repository), "archive",
+                                       "--format=zip", COMMIT, "source"])
     origin = Path.cwd()
+
     with TemporaryDirectory(prefix="healy-") as directory:
         root = Path(directory)
         with ZipFile(BytesIO(archive)) as zipped:
             zipped.extractall(root)
+
         source = root / "source"
         sys.path[:0] = [str(root), str(source)]
         os.environ.update(NUMBA_NUM_THREADS="1", NUMBA_CACHE_DIR=str(root / "jit"),
                           MPLCONFIGDIR=str(root / "mpl"))
+
         try:
             os.chdir(root)
             terrain(cache)
@@ -264,6 +285,7 @@ def main():
             if args.scenario:
                 forcing = projection_cache(cache, args.scenario)
             driver = simulate(source, args.scenario)
+
             if args.scenario:
                 # Ensure the actual driver loaded the requested scenario and
                 # that its monthly statistics match the input cell exactly.
@@ -277,11 +299,13 @@ def main():
             result = summarize(driver)
         finally:
             os.chdir(origin)
+
     if args.scenario:
         count = STOP - START + 1
         if dict(result, frames=result["frames"][:count]) != json.loads(args.history.read_bytes()):
             raise ValueError("The historical trajectory does not match the reference run")
         result = {"scenario": args.scenario, "frames": result["frames"][count:]}
+
     args.output.write_text(json.dumps(result, separators=(",", ":"), allow_nan=False) + "\n")
 
 

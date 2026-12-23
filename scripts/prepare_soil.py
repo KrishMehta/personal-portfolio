@@ -35,16 +35,16 @@ Sources and methods
   Nulls mark unavailable v2 estimates. The 2017 bedrock is independent.
 """
 import argparse
+import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-import json
+
 import numpy as np
 import rasterio
 from rasterio.transform import from_origin
 
 import fetch_soilgrids as sg
 import utils
-
 
 GRID_CRS = "+proj=aeqd +lat_0=63.755 +lon_0=-148.952 +datum=WGS84 +units=m +no_defs"
 
@@ -73,6 +73,7 @@ def healy_grid(cache):
 def download_v2(cache, bounds):
     """Cache exact WCS GeoTIFFs before parsing, so a transient error is cheap."""
     south, north, west, east = bounds
+
     def get(job):
         prop, depth = job
         path = cache / f"{prop}-{depth}.tif"
@@ -80,6 +81,7 @@ def download_v2(cache, bounds):
             payload = sg._download_wcs_bytes(prop, depth, west, east, south, north)
             path.write_bytes(payload)
         return path
+
     layers = {prop: {} for prop in sg.V2_PROPERTIES}
     jobs = [(p, d) for p in layers for d in sg.V2_DEPTH_LABELS]
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -99,6 +101,7 @@ def download_bedrock(cache, bounds):
             parts[k + "_transform"] = transform
             parts[k + "_nodata"] = np.nan if nodata is None else nodata
         np.savez(file, **parts)
+
     with np.load(file, allow_pickle=False) as f:
         return {k: (f[k], tuple(f[k + "_transform"]), f[k + "_nodata"].item())
                 for k in ("bdricm", "bdticm")}
@@ -122,12 +125,14 @@ def sample(point, windows):
 def write_stand(out, cache, windows):
     """Export four reference-format soil records around the 100 m forest plot."""
     out.mkdir(parents=True, exist_ok=True)
+
     # This is the same one-hectare window as prepare_stand.py, around
     # row 154 and column 178 of the overview at 40 m spacing.
     x, y = (178 - 100) * 40, (100 - 154) * 40
     dem = grid_file(cache, "stand", 10, 10, x, y)
     tiles = utils.get_soilgrids_tiles_for_dem(dem)
     assert len(tiles) == 4
+
     for lat, lon in tiles:
         params = sample((lat, lon), windows)
         dest = out / f"soilgrids_{utils.coordinate_to_string(lat, lon)}.json"
@@ -139,17 +144,19 @@ def display_values(point, windows):
     v2, bedrock = windows
     layers = sg._layers_from_window_sample(*point, v2)
     depths = sg._bedrock_from_window_sample(*point, bedrock)
+
     # WCS encodes some missing pixels as zero throughout every v2 layer.
     # A zero bulk density makes the reference water-content formula undefined.
     if all(x in (None, 0) for prop in layers.values() for x in prop.values()):
         return dict(clay=None, sand=None, fc=None, wp=None, bedrock=round(depths[0], 2))
+
     params = sg._parameters_from_v2_layers(layers, *depths)
     return {
         "clay": params["clay_percent"][0],
         "sand": params["sand_percent"][0],
         "fc": round(float(params["o_horizon_fc"]), 5),
         "wp": round(float(params["o_horizon_wp"]), 5),
-        "bedrock": round(params["a_horizon_depth"], 2),
+        "bedrock": round(params["a_horizon_depth"], 2)
     }
 
 
@@ -160,13 +167,14 @@ def prepare_soil(cache, *, stand_dir=None):
     windows = soil_windows(cache, tiles)
     if stand_dir is not None:
         write_stand(Path(stand_dir), cache, windows)
+
     site = display_values(center, windows)
     samples = [display_values(point, windows) for point in tiles]
     return {
         "ids": ids.ravel().tolist(),
         "centres": np.round(tiles, 8).tolist(),
         **{key: [s[key] for s in samples] for key in site},
-        "site": site,
+        "site": site
     }
 
 
@@ -174,6 +182,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("cache", type=Path)
     folder = parser.parse_args().cache
+
     soil = prepare_soil(folder, stand_dir=folder / "stand")
     out = folder / "soil.json"
     out.write_text(json.dumps(soil, allow_nan=False, separators=(",", ":")) + "\n")

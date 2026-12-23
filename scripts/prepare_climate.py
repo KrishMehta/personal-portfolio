@@ -35,6 +35,7 @@ MODELS = ("access_cm2", "canesm5", "ec_earth3", "miroc6", "mpi_esm1_2_lr")
 SCENARIOS = ("ssp126", "ssp245", "ssp370", "ssp585")
 CELLS = [(63.875, -149.125), (63.875, -148.875),
          (63.625, -149.125), (63.625, -148.875)]
+
 # The source is south to north, west to east. These 3 x 3 points bracket CELLS.
 LAT = [63.5, 63.75, 64.0]
 LON = [-149.25, -149.0, -148.75]
@@ -58,6 +59,7 @@ def fetch(url, begin, size):
         retry = Retry(total=5, backoff_factor=1.5, status_forcelist=[429, 500, 502, 503, 504])
         THREAD.session = requests.Session()
         THREAD.session.mount("https://", HTTPAdapter(max_retries=retry))
+
     end = begin + size - 1
     with THREAD.session.get(url, headers={"Range": f"bytes={begin}-{end}"},
                             timeout=(15, 45), stream=True) as response:
@@ -111,13 +113,16 @@ def verify_metadata(variables, labels, model, scenario, var, name, hdf):
     t = attrs(variables["time"])
     require(t["units"].startswith(b"days since 1850-01-01") and t["calendar"] == b"gregorian",
             "Expected Gregorian dates relative to 1850")
+
     for key, expected in {"scenario": scenario, "model": model, "variant": "r1i1p1f1",
                           "aggregation": "monthly", "variable": var}.items():
         require(labels[f"wb_{key}_label"] == expected.encode(), f"Unexpected {key} for {name}")
+
     values = attrs(variables[name])
     units, calc = (b"degC", b"avg") if var == "tas" else (b"mm", b"sum")
     require(values["units"] == units and values["calculation"] == calc,
             f"Wrong units or monthly aggregation for {name}")
+
     require(np.array_equal(variables["lat"][ROW:ROW + 3], LAT)
             and np.array_equal(variables["lon"][COL:COL + 3], LON),
             "Source coordinates changed")
@@ -134,6 +139,7 @@ def locate(model, scenario, var):
     url = (f"https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/{var}/{member}/"
            f"{name}_cmip6-x0.25_{member}_timeseries_mean_2015-2100.nc")
     header, length = fetch(url, 0, 65536)
+
     if header[:4] == b"CDF\x01":
         # Classic NetCDF appends fixed-size records. Set the local header copy
         # to zero records so scipy only parses coordinates and field metadata.
@@ -146,11 +152,13 @@ def locate(model, scenario, var):
                     and v.data.dtype == ">f4" and v.shape[1:] == (ROWS, COLS)
                     and ds._recsize == 8 + ROWS * COLS * 4, "Changed NetCDF record layout")
             stride = ds._recsize
+
         start = length - TOTAL * stride
         # Each record begins with a big-endian Gregorian double, followed by a grid.
         for index in (0, SKIP, TOTAL - 1):
             raw = fetch(url, start + index * stride, 8)[0]
             verify_date(struct.unpack(">d", raw)[0], index)
+
         offsets = [start + i * stride + 8 for i in range(SKIP, TOTAL)]
         dtype = ">f4"
         shuffled = False
@@ -161,6 +169,7 @@ def locate(model, scenario, var):
             require(len(dates) == TOTAL, "Wrong HDF5 month count")
             for index, value in enumerate(dates):
                 verify_date(value, index)
+
             v = ds[name]
             require(v.shape == (TOTAL, ROWS, COLS) and v.chunks == (1, ROWS, COLS)
                     and v.dtype.kind == "f" and v.dtype.itemsize == 4
@@ -170,6 +179,7 @@ def locate(model, scenario, var):
                        for i in range(SKIP, TOTAL)]
             dtype = v.dtype.str
             shuffled = v.shuffle
+
     require(len(set(offsets)) == MONTHS and min(offsets) >= 0
             and max(offsets) + ROWS * COLS * 4 <= length, "Invalid month offsets")
     return url, dtype, offsets, shuffled
@@ -193,9 +203,11 @@ def read_block(source, start, stop, path):
         else:
             raw = fetch(url, offset + point * 4, width * 4)[0]
             z = np.ndarray((3, 3), dtype=dtype, buffer=raw, strides=(COLS * 4, 4)).astype(float)
+
         require(np.isfinite(z).all() and abs(z).max() < 2500, f"Invalid raster in {url}")
         mid = (z[1:, 1:] + z[:-1, 1:] + z[1:, :-1] + z[:-1, :-1]) / 4
         rows.append(mid[::-1].reshape(4))
+
     tmp = path.with_suffix(".tmp.npy")
     np.save(tmp, rows)
     tmp.replace(path)
@@ -214,14 +226,16 @@ def climate(scenario, cache, jobs):
                            for i, path in enumerate(paths) if not path.exists()]
                 with ThreadPoolExecutor(max_workers=jobs) as pool:
                     list(pool.map(lambda task: read_block(*task), missing))
+
             data = np.concatenate([np.load(p, allow_pickle=False) for p in paths])
             require(data.shape == (MONTHS, 4) and np.isfinite(data).all(),
                     f"Incomplete {prefix}")
-            valid = (-90 < data.min() and data.max() < 60) if var == "tas" else (
-                0 <= data.min() and data.max() < 2000)
+            valid = ((-90 < data.min() and data.max() < 60) if var == "tas"
+                     else (0 <= data.min() and data.max() < 2000))
             require(valid, f"Implausible monthly data in {prefix}")
             variables[model, var] = data.T
             print(f"Checked {prefix}", flush=True)
+
     temp = np.stack([variables[m, "tas"] for m in MODELS])
     precip = np.stack([variables[m, "pr"] for m in MODELS]) / 10  # mm to cm
     values = np.stack([np.median(temp, axis=0), temp.std(axis=0, ddof=0),
@@ -235,6 +249,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("cckp-climate.json"))
     parser.add_argument("--jobs", type=int, choices=range(1, 25), default=16)
     args = parser.parse_args()
+
     args.cache.mkdir(exist_ok=True, parents=True)
     result = {ssp: climate(ssp, args.cache, args.jobs) for ssp in SCENARIOS}
     args.output.parent.mkdir(parents=True, exist_ok=True)
