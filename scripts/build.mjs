@@ -7,19 +7,23 @@ process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 
 // Only public files belong in the deployment. Keep source and project notes private.
 const files = new Set();
-const rootFile = /^(?:[^.][^/]*\.(?:html|css|js)|Krish-Mehta-CV\.pdf|robots\.txt|sitemap\.xml)$/;
+const rootFile = /^(?:[^.][^/]*\.(?:html|css|js)|Krish-Mehta-CV\.pdf)$/;
 const asset = /\.(?:avif|css|gif|ico|jpe?g|js|json|mp4|png|svg|webm|webp|woff2?|txt)$/i;
 
 function collect(dir) {
   for (const entry of readdirSync(dir || '.', { withFileTypes: true })) {
     if (entry.name.startsWith('.')) continue;
+    if (!dir && entry.name === 'the-gauntlet.html') throw new Error('Reserved page: ' + entry.name);
+    if (dir === 'assets' && entry.name === 'the-gauntlet') throw new Error('Reserved asset directory');
     const path = dir ? dir + '/' + entry.name : entry.name;
     if (entry.isDirectory() && (dir || path === 'assets')) collect(path);
     if (entry.isFile() && (dir ? asset : rootFile).test(entry.name)) files.add(path);
   }
 }
 collect('');
-if (!files.has('index.html')) throw new Error('Missing index.html');
+for (const file of ['index.html', 'credits.html', 'sibbork.html', 'Krish-Mehta-CV.pdf']) {
+  if (!files.has(file)) throw new Error('Missing ' + file);
+}
 
 // Reject a broken page before it can replace the working deployment.
 for (const path of files) {
