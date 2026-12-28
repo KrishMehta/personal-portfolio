@@ -262,7 +262,7 @@
           </button>
         </div>
         <div class="projects-grid" id="projects">
-          <article class="project" id="project-gauntlet">
+          <article class="project" id="project-games">
             <div class="cover">
               <img
                 src="assets/gauntlet.webp"
@@ -273,32 +273,88 @@
                 alt=""
               >
             </div>
-            <a class="demo-link" href="https://krishvmehta.com/the-gauntlet" aria-label="Play The Gauntlet">
-              <svg aria-hidden="true" class="icon"><use href="#i-play" /></svg>Play game
-            </a>
+            <span class="demo-link" aria-hidden="true">
+              <svg class="icon"><use href="#i-play" /></svg>View 5 games
+            </span>
             <div class="project-body">
               <div class="project-meta"><span>Game development</span><span>2026</span></div>
-              <h3><a class="project-link" href="#gauntlet"><span>The Gauntlet</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
-              <p>A 3D climbing game where you swing between iron spheres and race up a cliff against the clock.</p>
+              <h3><a class="project-link" href="#games"><span>Fourth Wing Games</span><svg aria-hidden="true" class="icon"><use href="#i-plus" /></svg></a></h3>
+              <p>I built five 3D browser games inspired by Rebecca Yarros’s <em>Fourth Wing</em>.</p>
             </div>
 
-            <div class="study" id="gauntlet">
-              <p>
-                I built a browser game inspired by the obstacle course in Rebecca Yarros’s <em>Fourth Wing</em>.
-                The climb takes you from a rotating log above the valley to a near-vertical wall at the summit.
-              </p>
-              <a
-                class="button filled demo-button"
-                href="https://krishvmehta.com/the-gauntlet"
-              ><svg aria-hidden="true" class="icon"><use href="#i-play" /></svg>Play The Gauntlet</a>
-              <p>
-                I modelled each hanging sphere as a pendulum. When you grab one, your momentum changes its swing.
-                How far you jump depends on when you let go.
-              </p>
-              <p>
-                You can practise individual obstacles or race a ghost of your best run. The rider you choose
-                determines which dragons meet you at the summit.
-              </p>
+            <div class="study" id="games">
+              <ol class="game-list" aria-label="Choose a game">
+                <li>
+                  <a class="game-link" href="https://krishvmehta.com/the-parapet" aria-label="Play The Parapet">
+                    <span><strong>The Parapet</strong> <span>Balance on a windswept wall.</span></span>
+                    <span class="game-play"><svg aria-hidden="true" class="icon"><use href="#i-play" /></svg>Play</span>
+                  </a>
+                  <a
+                    class="icon-button"
+                    href="https://github.com/KrishMehta/the-parapet"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="The Parapet on GitHub"
+                    title="The Parapet on GitHub"
+                  ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg></a>
+                </li>
+                <li>
+                  <a class="game-link" href="https://krishvmehta.com/the-challenges" aria-label="Play The Challenges">
+                    <span><strong>The Challenges</strong> <span>Dodge, strike and grapple.</span></span>
+                    <span class="game-play"><svg aria-hidden="true" class="icon"><use href="#i-play" /></svg>Play</span>
+                  </a>
+                  <a
+                    class="icon-button"
+                    href="https://github.com/KrishMehta/the-challenges"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="The Challenges on GitHub"
+                    title="The Challenges on GitHub"
+                  ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg></a>
+                </li>
+                <li>
+                  <a class="game-link" href="https://krishvmehta.com/the-gauntlet" aria-label="Play The Gauntlet">
+                    <span><strong>The Gauntlet</strong> <span>Swing between iron spheres.</span></span>
+                    <span class="game-play"><svg aria-hidden="true" class="icon"><use href="#i-play" /></svg>Play</span>
+                  </a>
+                  <a
+                    class="icon-button"
+                    href="https://github.com/KrishMehta/the-gauntlet"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="The Gauntlet on GitHub"
+                    title="The Gauntlet on GitHub"
+                  ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg></a>
+                </li>
+                <li>
+                  <a class="game-link" href="https://krishvmehta.com/squad-battle" aria-label="Play Squad Battle">
+                    <span><strong>Squad Battle</strong> <span>Race, fight and lead a heist.</span></span>
+                    <span class="game-play"><svg aria-hidden="true" class="icon"><use href="#i-play" /></svg>Play</span>
+                  </a>
+                  <a
+                    class="icon-button"
+                    href="https://github.com/KrishMehta/squad-battle"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Squad Battle on GitHub"
+                    title="Squad Battle on GitHub"
+                  ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg></a>
+                </li>
+                <li>
+                  <a class="game-link" href="https://krishvmehta.com/war-games" aria-label="Play War Games">
+                    <span><strong>War Games</strong> <span>Fly a dragon into battle.</span></span>
+                    <span class="game-play"><svg aria-hidden="true" class="icon"><use href="#i-play" /></svg>Play</span>
+                  </a>
+                  <a
+                    class="icon-button"
+                    href="https://github.com/KrishMehta/war-games"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="War Games on GitHub"
+                    title="War Games on GitHub"
+                  ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg></a>
+                </li>
+              </ol>
               <ul class="tools" aria-label="Tools and methods">
                 <li>TypeScript</li>
                 <li>Three.js</li>
@@ -306,12 +362,6 @@
                 <li>Vite</li>
                 <li>Playwright</li>
               </ul>
-              <a
-                class="button plain"
-                href="https://github.com/KrishMehta/the-gauntlet"
-                target="_blank"
-                rel="noopener noreferrer"
-              ><svg aria-hidden="true" class="icon"><use href="#i-github" /></svg>View on GitHub</a>
             </div>
           </article>
 

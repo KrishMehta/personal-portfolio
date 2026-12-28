@@ -152,6 +152,9 @@
       });
     });
 
+    // Keep bookmarks to the original Gauntlet project working.
+    studyByHash.set('#gauntlet', studyByHash.get('#games'));
+
     one('.close').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
       if (event.target === dialog) dialog.close();
@@ -166,6 +169,13 @@
       }
     });
     window.addEventListener('popstate', syncDialog);
+    window.addEventListener('hashchange', event => {
+      // Jumping back to #work can clear the focus restored by the native dialog.
+      const previous = studyByHash.get(new URL(event.oldURL).hash);
+      if (previous && location.hash === '#work' && document.activeElement === document.body) {
+        one('.project-link', previous).focus({ preventScroll: true });
+      }
+    });
 
     toggleProjects.addEventListener('click', () => {
       setAllProjects(toggleProjects.getAttribute('aria-expanded') !== 'true');
